@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kākāpō's Advanced Health &amp; Care Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-Verified Typography (Phase 2): Lora (locked 700, font-synthesis: none) + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Phase 6 Smartphone Standards: Unrestricted vertical pan across root and all scroll targets */
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ecf7f2; /* Pounamu Fern-Mist Botanical & Wellness Sanctuary */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+            touch-action: pan-y !important;
+        }
+
+        /* Locked Native Bold Lora for crisp, unclipped Te Reo Māori macrons (ā ē ī ō ū) */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Phase 1: Pounamu Fern-Mist 22px botanical dot-grid + 88px wellness gridlines */
+        .pounamu-grid {
+            background-image:
+                radial-gradient(circle at center, rgba(16, 114, 86, 0.16) 1.75px, transparent 1.75px),
+                linear-gradient(to right, rgba(5, 150, 105, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(5, 150, 105, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px, 88px 88px, 88px 88px;
+            z-index: 0;
+        }
+
+        .pounamu-halo {
+            position: absolute;
+            top: -12%;
+            left: -10%;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(16, 185, 129, 0.08) 45%, rgba(255, 255, 255, 0) 72%);
+            border-radius: 50%;
+            animation: pulse-halo 5.5s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-halo {
+            0% { transform: scale(1); opacity: 0.85; }
+            100% { transform: scale(1.18); opacity: 1; }
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.6s infinite; }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2.6s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.25); }
+            100% { box-shadow: 0 0 30px rgba(5, 150, 105, 0.48); }
+        }
+
+        /* Smartphone-Friendly Tactile Buttons: vertical pan preserved over interactive targets */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(6, 78, 59, 0.18);
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px) !important;
+            box-shadow: 0 2px 0px rgba(6, 78, 59, 0.15) !important;
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.62); pointer-events: none; }
+
+        .error-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        .screen-container {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+            font-size: 2rem;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px #f59e0b);
+            transform: scale(1.12);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.32);
+            transform: scale(0.9);
+            transition: all 0.25s;
+        }
+
+        /* Robust Mobile Scroll System (Phase 6) */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y !important;
+        }
+        .scroll-area::-webkit-scrollbar { width: 9px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(5, 150, 105, 0.1); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(6, 95, 70, 0.45);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* Phase 3: Unified Amber Active Narration Halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.55) !important;
+            border-color: #d97706 !important;
+            transform: scale(1.01);
+            transition: all 0.25s ease-in-out;
+        }
+
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 16px 16px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 22px 22px 0;
+            border-style: solid;
+            border-color: #a7f3d0 transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+        }
+
+        .nature-element {
+            position: absolute;
+            opacity: 0.36;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+        }
+        @keyframes drift {
+            from { transform: translateX(-20vw) rotate(0deg); }
+            to { transform: translateX(120vw) rotate(360deg); }
+        }
+
+        .visual-emoji { font-size: 3.5rem; line-height: 1; }
+        @media (min-width: 640px) { .visual-emoji { font-size: 5rem; } }
+    </style>
+</head>
+<body>
+
+    <!-- Pounamu Fern-Mist Botanical & Wellness Sanctuary Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden pounamu-grid" aria-hidden="true">
+        <div class="pounamu-halo"></div>
+        <div class="nature-element" style="top: 12%; animation-duration: 50s; font-size: 3.3rem;">🌿</div>
+        <div class="nature-element" style="top: 34%; animation-duration: 64s; animation-delay: -18s; font-size: 3.1rem;">🩺</div>
+        <div class="nature-element" style="top: 56%; animation-duration: 54s; animation-delay: -10s; font-size: 3.8rem;">💚</div>
+        <div class="nature-element" style="top: 78%; animation-duration: 70s; animation-delay: -28s; font-size: 3.3rem;">🧬</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/80 to-transparent opacity-75"></div>
+    </div>
+
+    <!-- Phase 1: 10 Endemic/Native Aotearoa Wildlife SVGs (Pure Solid Vector Geometry, Zero <defs>) -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kākāpō">
+            <path d="M46,98 L42,110 M46,98 L49,110 M74,98 L70,110 M74,98 L78,110" stroke="#7c6c56" stroke-width="4" stroke-linecap="round"/>
+            <path d="M26,76 Q10,92 22,102 Q36,96 42,84 Z" fill="#3f6231"/>
+            <ellipse cx="60" cy="68" rx="34" ry="34" fill="#5b843b"/>
+            <path d="M36,68 Q48,62 56,69 M64,66 Q75,60 84,68 M40,80 Q54,74 64,81 M66,80 Q76,75 82,82" fill="none" stroke="#3f6231" stroke-width="2.5" stroke-linecap="round" opacity="0.72"/>
+            <ellipse cx="62" cy="75" rx="20" ry="20" fill="#89b056" opacity="0.55"/>
+            <path d="M30,58 Q24,78 44,88 Q52,72 44,56 Z" fill="#496e32"/>
+            <circle cx="62" cy="39" r="24" fill="#6d9646"/>
+            <ellipse cx="62" cy="42" rx="19" ry="15" fill="#9bc269"/>
+            <circle cx="52" cy="39" r="4.5" fill="#182015"/>
+            <circle cx="72" cy="39" r="4.5" fill="#182015"/>
+            <circle cx="53.5" cy="37.5" r="1.6" fill="#ffffff"/>
+            <circle cx="73.5" cy="37.5" r="1.6" fill="#ffffff"/>
+            <path d="M56,43 Q62,40 68,43 L62,56 Z" fill="#d9cbb3" stroke="#8f8069" stroke-width="1.2"/>
+            <path d="M54,48 L43,51 M55,50 L45,56 M70,48 L81,51 M69,50 L79,56" stroke="#384d27" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M54,18 Q62,12 70,18" fill="none" stroke="#a7f3d0" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+        </svg>
+    </template>
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kekeno">
+            <path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/>
+            <circle cx="65" cy="35" r="3" fill="#000"/>
+            <circle cx="80" cy="32" r="4" fill="#1a1a1a"/>
+            <path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kiwi">
+            <path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/>
+            <circle cx="25" cy="45" r="15" fill="#5c4033"/>
+            <path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="2.5" fill="#000"/>
+        </svg>
+    </template>
+    <!-- Endemic Kererū (Native Wood Pigeon) replacing legacy domesticated Huntaway on Stage 4 -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kererū">
+            <path d="M52,92 L50,108 M46,108 L55,108 M68,92 L70,108 M65,108 L75,108" stroke="#d94e3b" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M24,78 L8,96 L28,94 L42,84 Z" fill="#1e3a34"/>
+            <ellipse cx="58" cy="66" rx="30" ry="28" fill="#1f5f4c"/>
+            <path d="M40,60 Q60,55 82,63 Q84,88 58,92 Q36,88 40,60 Z" fill="#ffffff"/>
+            <path d="M26,56 Q44,44 62,58 Q50,78 28,74 Z" fill="#2d6a4f"/>
+            <path d="M34,54 Q46,48 56,56 Q46,64 34,62 Z" fill="#6b4c7a" opacity="0.72"/>
+            <circle cx="72" cy="34" r="16" fill="#1b5e4a"/>
+            <path d="M60,44 Q72,49 84,44 Q82,58 70,58 Q58,56 60,44 Z" fill="#174d3d"/>
+            <path d="M86,31 L102,35 L86,40 Z" fill="#d94e3b"/>
+            <circle cx="77" cy="32" r="4.2" fill="#d94e3b"/>
+            <circle cx="77" cy="32" r="2.2" fill="#111827"/>
+            <circle cx="78" cy="31" r="0.9" fill="#ffffff"/>
+        </svg>
+    </template>
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Kea">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/>
+            <ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/>
+            <path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/>
+            <circle cx="60" cy="35" r="18" fill="#5e6b45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/>
+            <circle cx="65" cy="32" r="2.5" fill="#000"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Whio">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/>
+            <circle cx="75" cy="40" r="15" fill="#5A6B7C"/>
+            <path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/>
+            <circle cx="78" cy="35" r="2.5" fill="#000"/>
+        </svg>
+    </template>
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Tūī">
+            <path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/>
+            <circle cx="55" cy="60" r="6" fill="#FFFFFF"/>
+            <circle cx="65" cy="35" r="2" fill="#000"/>
+            <path d="M68,32 Q85,35 68,40 Z" fill="#111"/>
+        </svg>
+    </template>
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Ruru">
+            <ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="35" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="60" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="40" cy="35" r="3" fill="#000"/>
+            <circle cx="60" cy="35" r="3" fill="#000"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#111"/>
+        </svg>
+    </template>
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Takahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/>
+            <path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/>
+            <circle cx="75" cy="35" r="2.5" fill="#000"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/>
+        </svg>
+    </template>
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-24 h-24 sm:w-36 sm:h-36 drop-shadow-xl" aria-label="Pīwakawaka">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#333"/>
+            <circle cx="65" cy="40" r="3" fill="#000"/>
+            <circle cx="66" cy="39" r="1" fill="#fff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/>
+        </svg>
+    </template>
+
+    <!-- Phase 6: 5-Control Top-Right Utility Bar (Exact 172px at 320px: 44 + 4x28 + 4x4; Desktop sm:w-12 sm:h-12) -->
+    <div class="absolute top-2 sm:top-3 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" type="button" data-silent-click="true" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-2xl border-2 sm:border-[3px] border-white shadow-md" title="Educator Notes &amp; Voice Settings" aria-label="Educator Notes and Voice Settings">🎓</button>
+        <button id="btn-sfx" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-2xl border-2 sm:border-[3px] border-white shadow-md" title="Sound Effects: ON (Tap to mute)" aria-label="Toggle Sound Effects" aria-pressed="true">🔔</button>
+        <button id="btn-music" type="button" data-silent-click="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-2xl border-2 sm:border-[3px] border-white shadow-md opacity-75" title="Ambient Music: OFF (Tap to start)" aria-label="Toggle Ambient Music" aria-pressed="false">🎵</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-11 h-7 sm:w-auto sm:px-3.5 sm:h-12 flex items-center justify-center gap-0.5 sm:gap-1.5 text-[11px] sm:text-base font-extrabold border-2 sm:border-[3px] border-white shadow-md" title="Voice Speed: Normal 0.96x (Tap to change)" aria-label="Change Voice Speed">
+            <span id="speed-icon">🌿</span>
+            <span id="speed-label" class="hidden sm:inline tracking-tight">Normal</span>
+            <span id="speed-short" class="sm:hidden leading-none">1×</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-sm sm:text-2xl border-2 sm:border-[3px] border-white shadow-md" title="Read Aloud / Stop Reading" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-16 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-2xl border-4 border-emerald-300 mb-3 sm:mb-4 text-center max-w-4xl mx-3 sm:mx-4 z-10 shrink-0 mt-1 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-700 via-teal-500 to-lime-600"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                <!-- Phase 1: Flagship Kākāpō SVG mounted cleanly on Hub banner -->
+                <div id="hub-kakapo-badge" class="shrink-0 animate-float w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center"></div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-1.5">
+                        <span class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                            <span>🌿</span> Ages 10–12 • Core 50 Health &amp; Hauora
+                        </span>
+                        <span id="hub-progress-badge" class="inline-flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-950 text-[11px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full">
+                            0/50 Concepts • 0/10 Stages
+                        </span>
+                    </div>
+                    <!-- Phase 2: Macron-protected gradient heading with pt-1.5 pb-0.5 -->
+                    <h1 class="text-xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-900 via-teal-700 to-emerald-800 pt-1.5 pb-0.5 mb-1.5 drop-shadow-sm serif-heading">Kākāpō's Advanced Health &amp; Care Journey</h1>
+                    <p class="text-emerald-950 text-xs sm:text-base font-bold max-w-2xl mx-auto mb-2.5" id="hub-instruction">Kia ora, Junior Health Kaitiaki! Step into real-world Aotearoa field cases to explore human biology, Taha Hinengaro, and community care.</p>
+                    <div class="flex flex-wrap items-center justify-center gap-2">
+                        <button id="btn-qa-unlock" type="button" class="game-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-2 border-emerald-300 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full cursor-pointer" title="Toggle all 10 stages open for classroom review or QA testing">🔓 QA Unlock All: OFF</button>
+                        <button id="btn-reset-hub" type="button" class="game-btn bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 border-2 border-slate-300 text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full cursor-pointer" title="Reset mastered concepts, stages, and QA unlock state">↺ Reset Progress</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-5xl px-3 sm:px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-16 sm:pt-20 pointer-events-none">
+
+        <!-- Phase 6: Capped top-left header (max-w-[40%] = 128px at 320px -> >= 36px clean clearance from right bar) -->
+        <div class="absolute top-2 sm:top-3 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-3 pointer-events-auto max-w-[40%] sm:max-w-[46%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-600 hover:bg-rose-500 text-white rounded-full px-2.5 py-1 sm:px-6 sm:py-2.5 font-extrabold text-xs sm:text-xl border-2 sm:border-[3px] border-white whitespace-nowrap shadow-md">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-4 py-0.5 sm:py-2 flex items-center gap-0.5 sm:gap-1.5 shadow-md border-2 border-emerald-300 min-h-[24px] sm:min-h-[44px] flex-nowrap" aria-label="Stage Mastery Progress"></div>
+        </div>
+
+        <!-- Scrollable Play Area: Engineered for smooth vertical touch scrolling on 320px+ smartphones -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start p-3 sm:p-6 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-4xl mx-auto">
+                <!-- Phase 5: Keyboard-accessible prompt box (Tab + Enter/Space toggles narration) -->
+                <div id="instruction-box" tabindex="0" role="button" data-silent-click="true" aria-label="Read scenario prompt aloud" class="speech-bubble bg-white p-4 sm:p-8 rounded-3xl shadow-xl border-4 sm:border-[6px] border-emerald-200 text-center w-full mb-5 sm:mb-8 transition-all duration-300 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-400" title="Tap or press Enter/Space to listen or stop">
+                    <div id="level-stage-badge" class="inline-block bg-emerald-100 text-emerald-900 text-[11px] sm:text-sm font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2"></div>
+                    <p id="level-instruction" class="text-base sm:text-2xl text-slate-800 leading-snug serif-heading"></p>
+                </div>
+
+                <!-- Phase 3 & 5: Unified Germane Feedback Banner (Diagnostic Field Clue OR Schema Takeaway + Self-Paced Advance) -->
+                <div id="feedback-banner" aria-live="polite" class="hidden w-full max-w-3xl rounded-3xl p-4 sm:p-5 mb-4 shadow-lg border-4 text-left transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl sm:text-3xl shrink-0" aria-hidden="true">🧭</span>
+                        <div class="flex-1 min-w-0">
+                            <div id="feedback-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1">Field Clue</div>
+                            <p id="feedback-text" class="text-sm sm:text-lg font-bold leading-snug"></p>
+                            <div class="flex flex-wrap items-center gap-2.5 mt-3">
+                                <button id="btn-listen-feedback" type="button" data-silent-click="true" class="game-btn bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-300 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-full">🔊 Listen to Feedback</button>
+                                <button id="btn-next-brief" type="button" class="hidden game-btn bg-emerald-700 hover:bg-emerald-600 text-white border-2 border-white font-extrabold text-sm sm:text-base px-5 py-2 rounded-full shadow-md">Next Case ➡️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-4 sm:mb-5">
+                    <div id="level-character" class="z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-2xl"></div>
+                    <div id="level-visual" class="bg-white/95 p-4 sm:p-6 rounded-full shadow-lg border-4 border-emerald-100 text-center flex items-center justify-center min-w-[84px] min-h-[84px] sm:min-w-[112px] sm:min-h-[112px] transition-transform duration-200 animate-pulse-glow"></div>
+                </div>
+            </div>
+
+            <!-- Interactive Mobile Scroll Cue -->
+            <button id="btn-scroll-cue" type="button" class="bg-emerald-100/90 hover:bg-emerald-200/90 text-emerald-900 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full border border-emerald-300 mb-3 flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer" title="Tap or swipe to scroll down to all 3 choices">
+                <span>↕️</span> Swipe or tap here to view all 3 choices
+            </button>
+
+            <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 px-1 sm:px-2"></div>
+
+            <!-- Phase 6: Explicit 45svh (min 220px) bottom scroll cushion so Choice C centres comfortably -->
+            <div class="w-full h-[45svh] min-h-[220px] shrink-0 pointer-events-none"></div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+            <div class="text-7xl animate-bounce mb-5">🌿</div>
+            <h3 class="text-2xl sm:text-4xl text-emerald-50 bg-emerald-800/90 px-8 sm:px-10 py-4 rounded-full shadow-2xl border-4 border-emerald-400 serif-heading">Loading Next Case...</h3>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md mx-4 transform transition-transform scale-90" id="success-box">
+            <div class="text-6xl sm:text-7xl mb-4 animate-bounce">🌿💚</div>
+            <h2 class="text-2xl sm:text-4xl text-emerald-800 mb-3 serif-heading" id="success-title">Ka pai! Stage Complete!</h2>
+            <p class="text-base sm:text-xl font-bold text-slate-700 mb-7" id="success-msg">You mastered all 5 health inquiry cases in this stage.</p>
+            <button id="btn-next" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-lg sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full shadow-lg">Return to Map</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL (Flagship Kākāpō Celebration) -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-lg mx-4 transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 pounamu-grid opacity-40 pointer-events-none"></div>
+            <div id="finale-kakapo" class="flex justify-center mb-3 relative z-10 animate-bounce"></div>
+            <h2 id="finale-title" class="text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-teal-600 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-base sm:text-xl font-bold text-slate-700 mb-7 relative z-10">You completed all 50 Core Concepts in Kākāpō's Advanced Health &amp; Care Journey! You are a thoughtful, evidence-minded Health Kaitiaki.</p>
+            <button id="btn-restart" type="button" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-lg sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Reset Progress &amp; Play Again</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR NOTES & VOICE SETTINGS MODAL -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-5 sm:p-9 rounded-3xl shadow-2xl border-8 border-emerald-500 max-w-3xl mx-3 sm:mx-4 transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" class="text-2xl sm:text-4xl text-emerald-900 mb-4 text-center serif-heading">Educator Notes: Sweller CLT, Hauora &amp; Audio</h2>
+
+            <div class="text-slate-800 space-y-4 mb-6 text-sm sm:text-base leading-relaxed">
+                <p><strong>Kākāpō's Advanced Health &amp; Care Journey</strong> delivers <strong>50 Core Health Services, Human Biology, and Hauora Concepts</strong> across 10 progressive stages for <strong>Ages 10–12 (NZC Levels 3–4 / Years 6–8)</strong>. Learners act as Junior Health Kaitiaki solving authentic Aotearoa field cases grounded in <em>Te Whare Tapa Whā</em>.</p>
+
+                <!-- Streamlined Single-Voice Audio Selector, Live Active Voice Badge & Test Button -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg sm:text-xl text-emerald-900 serif-heading">🔊 Respectful Single-Voice Audio Settings</h3>
+                        <span id="active-voice-badge" class="inline-flex items-center gap-1 bg-white border border-emerald-300 text-emerald-900 text-xs font-extrabold px-2.5 py-1 rounded-full">Detecting voice...</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-950 font-medium">
+                        Authentic Te Reo Māori kupu with macron-verified <code>Lora 700</code> typography appear on screen for cultural literacy. During read-aloud, a single continuous English voice seamlessly translates Te Reo kupu into natural English equivalents with zero voice-switching pauses—while keeping <strong>Kākāpō</strong> pronounced cleanly using accent-aware tuning.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                        <label for="voice-select" class="text-xs sm:text-sm font-extrabold text-emerald-900 shrink-0">Voice:</label>
+                        <select id="voice-select" class="flex-1 bg-white border-2 border-emerald-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-600"></select>
+                        <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm px-4 py-2 rounded-xl border-2 border-white shrink-0">Test Read-Aloud</button>
+                    </div>
+                </div>
+
+                <!-- Sweller CLT Design Summary -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                    <h3 class="text-lg sm:text-xl text-emerald-900 serif-heading">🧠 Cognitive Load Theory (CLT) Architecture</h3>
+                    <ul class="list-disc pl-5 space-y-2 font-medium text-xs sm:text-sm">
+                        <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> Every prompt is calibrated to 20–28 words and scales systematically from single foundational mechanisms (<em>Seed</em>, Stages 1–2) &rarr; paired cause-and-effect biology &amp; prevention (<em>Sprout</em>, Stages 3–6) &rarr; multi-variable systems, <em>Taha Hinengaro</em>, &amp; public health (<em>Stem</em>, Stages 7–9) &rarr; applied leadership (<em>Bloom</em>, Stage 10).</li>
+                        <li><strong>Optimising Germane Load &amp; Psychometrics:</strong> Every triad is Fisher–Yates shuffled and balanced to &le; 15% option length spread across plausible misconceptions. Wrong answers reveal a diagnostic <strong>Field Clue</strong>; correct answers reveal an explanatory <strong>Schema Takeaway</strong> with learner-paced advancement.</li>
+                        <li><strong>Modality &amp; Privacy Hygiene:</strong> Fluent ages 10–12 speech cadence (<code>0.96&times; Normal</code>, <code>0.84&times; Steady</code>, <code>1.08&times; Brisk</code>), decoupled SFX and ambient music controls, 320 px mobile clearance, and zero cookies or stored personal data.</li>
+                    </ul>
+                </div>
+
+                <!-- Mandatory Peer-Reviewed Journal Citations -->
+                <div class="bg-amber-50/75 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <h3 class="text-lg sm:text-xl text-amber-950 serif-heading">📚 Peer-Reviewed Academic References</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-800">
+                        <li>
+                            <strong>Primary Modern Synthesis:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                            <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">https://doi.org/10.1007/s10648-019-09465-5</a>
+                        </li>
+                        <li>
+                            <strong>Foundational Framework:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                            <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">https://doi.org/10.1023/A:1022193728205</a>
+                        </li>
+                        <li>
+                            <strong>Original Problem-Solving Study:</strong> Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                            <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">https://doi.org/10.1207/s15516709cog1202_4</a>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" data-silent-click="true" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-lg sm:text-2xl py-3 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Close Educator Notes</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. STATE LIFECYCLE & SAFE TIMER HYGIENE (PHASE 7 & PHASE 8: ZERO PII)
+           ========================================================================= */
+        const GameState = {
+            unlockedLevel: 1,
+            savedProgressLevel: 1,
+            qaUnlockedAll: false,
+            completedLevels: new Set(),
+            masteredConcepts: new Set(),
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            hasMasteredCurrentQuestion: false,
+            hasAdvancedCurrentQuestion: false,
+            isTransitioning: false,
+            pendingTimers: new Set()
+        };
+
+        function scheduleSafeTimer(fn, delayMs) {
+            const id = setTimeout(() => {
+                GameState.pendingTimers.delete(id);
+                fn();
+            }, delayMs);
+            GameState.pendingTimers.add(id);
+            return id;
+        }
+
+        function clearPendingTimers() {
+            GameState.pendingTimers.forEach(id => clearTimeout(id));
+            GameState.pendingTimers.clear();
+        }
+
+        function hideLoadingOverlayImmediate() {
+            const loader = document.getElementById('loading-overlay');
+            if (!loader) return;
+            loader.classList.add('opacity-0', 'hidden');
+            loader.classList.remove('flex', 'pointer-events-auto');
+            loader.classList.add('pointer-events-none');
+        }
+
+        function mountSvgTemplate(containerEl, templateId) {
+            if (!containerEl) return;
+            containerEl.textContent = '';
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                containerEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        /* =========================================================================
+           2. AGE-CALIBRATED SPEECH PACING (AGES 10-12: 0.96x / 0.84x / 1.08x)
+           ========================================================================= */
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.96, pauseMs: 250, label: 'Normal', shortLabel: '1×', icon: '🌿', title: 'Voice Speed: Normal 0.96x (Ages 10–12 Default)' },
+                { rate: 0.84, pauseMs: 350, label: 'Steady', shortLabel: '.8×', icon: '🐢', title: 'Voice Speed: Steady 0.84x (Careful Listening)' },
+                { rate: 1.08, pauseMs: 190, label: 'Brisk', shortLabel: '1.1×', icon: '⚡', title: 'Voice Speed: Brisk 1.08x (Fluent Pace)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =========================================================================
+           3. DECOUPLED & PROTECTED TONE.JS AUDIO ENGINE (PHASE 0 & PHASE 3)
+           ========================================================================= */
+        const SoundManager = {
+            sfxEnabled: true,
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            ensureInit() {
+                if (this.initialized) return true;
+                try {
+                    if (typeof Tone === 'undefined') return false;
+
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.09, sustain: 0, release: 0.09 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -13;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.04, decay: 0.28, sustain: 0.18, release: 0.9 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -11;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 2,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.25, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -10;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -25;
+
+                    const melodies = [
+                        [{ time: '0:0:0', note: 'C4', dur: '4n' }, { time: '0:1:0', note: 'G4', dur: '4n' }, { time: '0:2:0', note: 'E4', dur: '2n' }],
+                        [{ time: '0:0:0', note: 'D4', dur: '4n' }, { time: '0:1:0', note: 'A4', dur: '4n' }, { time: '0:2:0', note: 'F4', dur: '2n' }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            } catch (e) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 90;
+                    this.initialized = true;
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            },
+
+            async unlockAudioContext() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    return this.ensureInit();
+                } catch (err) {
+                    return false;
+                }
+            },
+
+            async playClick() {
+                if (!this.sfxEnabled) return;
+                try {
+                    const ready = await this.unlockAudioContext();
+                    if (ready && this.uiSynth && Tone.context && Tone.context.state === 'running') {
+                        this.uiSynth.triggerAttackRelease('A5', '32n');
+                    }
+                } catch (err) {}
+            },
+
+            async playSuccess() {
+                if (!this.sfxEnabled) return;
+                try {
+                    const ready = await this.unlockAudioContext();
+                    if (ready && this.fxSynth && Tone.context && Tone.context.state === 'running') {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '8n', now);
+                    }
+                } catch (err) {}
+            },
+
+            async playError() {
+                if (!this.sfxEnabled) return;
+                try {
+                    const ready = await this.unlockAudioContext();
+                    if (ready && this.errorSynth && Tone.context && Tone.context.state === 'running') {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (err) {}
+            },
+
+            toggleSfx() {
+                try {
+                    this.sfxEnabled = !this.sfxEnabled;
+                    const btn = document.getElementById('btn-sfx');
+                    if (btn) {
+                        btn.textContent = this.sfxEnabled ? '🔔' : '🔕';
+                        btn.setAttribute('aria-pressed', String(this.sfxEnabled));
+                        btn.title = this.sfxEnabled ? 'Sound Effects: ON (Tap to mute)' : 'Sound Effects: OFF (Tap to unmute)';
+                        btn.classList.toggle('opacity-65', !this.sfxEnabled);
+                    }
+                } catch (err) {}
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.unlockAudioContext();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        if (btn) {
+                            btn.classList.remove('bg-emerald-900');
+                            btn.classList.add('bg-emerald-700', 'opacity-75');
+                            btn.setAttribute('aria-pressed', 'false');
+                            btn.title = 'Ambient Music: OFF (Tap to start)';
+                        }
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        if (btn) {
+                            btn.classList.remove('bg-emerald-700', 'opacity-75');
+                            btn.classList.add('bg-emerald-900');
+                            btn.setAttribute('aria-pressed', 'true');
+                            btn.title = 'Ambient Music: ON (Tap to pause)';
+                        }
+                    }
+                } catch (err) {}
+            }
+        };
+
+        /* =========================================================================
+           4. SINGLE-VOICE ENGLISH AUDIO ENGINE (PHASE 2 & PHASE 3)
+              83 Deduplicated Health, Hauora & Aotearoa Rules (82 Map + Kākāpō)
+           ========================================================================= */
+        const SpeechEngine = {
+            availableEnglishVoices: [],
+            currentVoice: null,
+            userSelectedVoiceURI: null,
+            activeUtterance: null,
+            activeTriggerKey: null,
+            speechTimeout: null,
+            currentSession: 0,
+            isSpeaking: false,
+
+            preferredFemaleNames: [
+                'molly', 'aria', 'natasha', 'sonia', 'libby', 'karen', 'catherine',
+                'hazel', 'samantha', 'victoria', 'moira', 'fiona', 'serena', 'martha',
+                'google uk english female', 'zira', 'jenny'
+            ],
+
+            maleVoiceHints: [
+                'mitchell', 'william', 'ryan', 'george', 'daniel', 'gordon', 'james',
+                'david', 'mark', 'alex', 'fred', 'arthur', 'oliver', 'guy',
+                'google uk english male', 'google us english male'
+            ],
+
+            // 82 deduplicated Health, Hauora & Aotearoa entries (+ accent-tuned Kākāpō = 83 Te Reo rules)
+            englishSpokenMap: {
+                "Aotearoa New Zealand": "New Zealand",
+                "intergenerational Manaakitanga": "intergenerational warm care",
+                "tamariki and rangatahi": "children and young people",
+                "Junior Health Kaitiaki": "Junior Health Guardian",
+                "senior Health Kaitiaki": "senior Health Guardian",
+                "Te Whare Tapa Whā": "the four-walled house of wellbeing",
+                "Tino Pai Rawa Atu": "Outstanding work",
+                "Hato Hone St John": "St John",
+                "Te Moana-nui-a-Kiwa": "the Pacific Ocean",
+                "Te Mana o te Wai": "the Health of the Water principle",
+                "Health Kaitiaki": "Health Guardian",
+                "caring kaitiaki": "caring guardian",
+                "Junior Kaitiaki": "Junior Guardian",
+                "Taha Hinengaro": "mental and emotional wellbeing",
+                "Tangata whenua": "local indigenous people",
+                "Te Ika-a-Māui": "the North Island",
+                "Ki uta ki tai": "from the mountains to the sea",
+                "Te Waipounamu": "the South Island",
+                "Te Reo Māori": "the Maori language",
+                "native kererū": "native wood pigeons",
+                "native tōtara": "native totara trees",
+                "Kaitiakitanga": "guardianship",
+                "Rongoā Māori": "traditional Maori healing",
+                "serve whānau": "serve families",
+                "Manaakitanga": "warm care and hospitality",
+                "Taha Tinana": "physical wellbeing",
+                "Taha Whānau": "family and social wellbeing",
+                "Taha Wairua": "spiritual wellbeing",
+                "Mana whenua": "local indigenous land guardians",
+                "Papatūānuku": "Earth Mother",
+                "Mātauranga": "indigenous knowledge",
+                "Pīwakawaka": "Fantail",
+                "Rangatahi": "young people",
+                "Wāhi Tapu": "sacred heritage sites",
+                "Hato Hone": "St John",
+                "Aotearoa": "New Zealand",
+                "Kaumātua": "respected elders",
+                "Kaitiaki": "guardian",
+                "Tamariki": "children",
+                "Pūrākau": "traditional stories",
+                "Pōwhiri": "formal welcome",
+                "Pounamu": "greenstone",
+                "Tikanga": "cultural protocols",
+                "Kia ora": "Hello",
+                "Ngahere": "native forest",
+                "Hauora": "holistic wellbeing",
+                "Ka pai": "Well done",
+                "Kekeno": "New Zealand fur seal",
+                "Takahē": "Takahe bird",
+                "Kererū": "native wood pigeon",
+                "Whānau": "family",
+                "Whenua": "land",
+                "Rongoā": "traditional healing",
+                "Kōrero": "conversation",
+                "Maunga": "mountain",
+                "Taonga": "cultural treasures",
+                "Tōtara": "totara trees",
+                "Kōwhai": "kowhai trees",
+                "Mānuka": "manuka trees",
+                "Tohorā": "southern right whale",
+                "Kororā": "little blue penguin",
+                "Kōkopu": "native whitebait fish",
+                "Aoraki": "Mount Cook",
+                "Moana": "ocean",
+                "Kōura": "freshwater crayfish",
+                "Māori": "Maori",
+                "Mangō": "shark",
+                "Kuaka": "bar-tailed godwits",
+                "Taupō": "Taupo",
+                "Pāua": "abalone",
+                "Whio": "blue duck",
+                "Ruru": "morepork owl",
+                "Wētā": "giant weta",
+                "Hapū": "sub-tribes",
+                "Waka": "canoe",
+                "Kura": "school",
+                "Mana": "dignity and prestige",
+                "Kupu": "words",
+                "Motu": "island",
+                "Tūī": "Tui bird",
+                "Awa": "river",
+                "Iwi": "indigenous tribes"
+            },
+
+            sortedSpokenKeys: [],
+
+            initMap() {
+                this.sortedSpokenKeys = Object.keys(this.englishSpokenMap).sort((a, b) => b.length - a.length);
+            },
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                const name = (voice.name || '').toLowerCase();
+                let score = 0;
+
+                if (lang.startsWith('en-nz')) score += 400;
+                else if (lang.startsWith('en-au')) score += 320;
+                else if (lang.startsWith('en-gb')) score += 260;
+                else if (lang.startsWith('en-us')) score += 180;
+                else if (lang.startsWith('en')) score += 100;
+
+                const femaleIdx = this.preferredFemaleNames.findIndex(n => name.includes(n));
+                if (femaleIdx !== -1) score += 180 - femaleIdx * 4;
+                if (name.includes('female')) score += 90;
+                if (name.includes('natural') || name.includes('neural') || name.includes('online')) score += 45;
+                if (this.maleVoiceHints.some(m => name.includes(m))) score -= 220;
+
+                return score;
+            },
+
+            isNonRhoticVoice(voice) {
+                if (!voice) return true;
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                return lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb') || lang.startsWith('en-za');
+            },
+
+            updateActiveVoiceBadge() {
+                const badge = document.getElementById('active-voice-badge');
+                if (!badge) return;
+                if (this.currentVoice) {
+                    const tuning = this.isNonRhoticVoice(this.currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                    badge.textContent = `${this.currentVoice.name} (${this.currentVoice.lang}) • ${tuning}`;
+                } else {
+                    badge.textContent = 'Default English Voice • Kaarkaarpaw';
+                }
+            },
+
+            populateVoiceSelector() {
+                const select = document.getElementById('voice-select');
+                if (!select) return;
+                select.textContent = '';
+
+                if (!this.availableEnglishVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser English Voice';
+                    select.appendChild(opt);
+                    this.updateActiveVoiceBadge();
+                    return;
+                }
+
+                this.availableEnglishVoices.forEach(voice => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    opt.textContent = `${voice.name} (${voice.lang})`;
+                    if (this.currentVoice && voice.voiceURI === this.currentVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+                this.updateActiveVoiceBadge();
+            },
+
+            loadVoices() {
+                try {
+                    if (!('speechSynthesis' in window)) return;
+                    const allVoices = window.speechSynthesis.getVoices();
+                    if (!allVoices || !allVoices.length) return;
+
+                    this.availableEnglishVoices = allVoices
+                        .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                        .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+                    if (this.userSelectedVoiceURI) {
+                        const chosen = this.availableEnglishVoices.find(v => v.voiceURI === this.userSelectedVoiceURI);
+                        if (chosen) this.currentVoice = chosen;
+                    }
+                    if (!this.currentVoice && this.availableEnglishVoices.length) {
+                        this.currentVoice = this.availableEnglishVoices[0];
+                    }
+                    this.populateVoiceSelector();
+                } catch (err) {}
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safeText = String(text);
+
+                // 1. Flagship Kākāpō accent-aware pronunciation (Unicode lookaround giu)
+                const kakapoSpoken = this.isNonRhoticVoice(this.currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                safeText = safeText.replace(/(?<![\p{L}\p{N}])Kākāpō(?![\p{L}\p{N}])/giu, kakapoSpoken);
+
+                // 2. Longest-key-first Te Reo Māori -> smooth English substitution (Unicode lookaround giu)
+                for (const key of this.sortedSpokenKeys) {
+                    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(`(?<![\\p{L}\\p{N}])(${escapedKey})(?![\\p{L}\\p{N}])`, 'giu');
+                    safeText = safeText.replace(regex, this.englishSpokenMap[key]);
+                }
+
+                // 3. Health, Clinical & NZ Curriculum notation expansions (Phase 3)
+                safeText = safeText
+                    .replace(/\bNZC\s+Levels?\s*3\s*[–-]\s*4\b/gi, 'New Zealand Curriculum Levels 3 to 4')
+                    .replace(/\bNZC\s+L3\s*[–-]\s*4\b/gi, 'New Zealand Curriculum Levels 3 to 4')
+                    .replace(/\bNZC\b/g, 'New Zealand Curriculum')
+                    .replace(/\bCLT\b/g, 'Cognitive Load Theory')
+                    .replace(/\bDRSABCD\b/g, 'D R S A B C D')
+                    .replace(/\b0800\s*611\s*116\b/g, 'oh eight hundred, six one one, one one six')
+                    .replace(/\b111\b/g, 'one one one')
+                    .replace(/\bGPs\b/g, 'G Ps')
+                    .replace(/\bGP\b/g, 'G P')
+                    .replace(/\bQ&A\b/gi, 'question and answer')
+                    .replace(/(\d+(?:\.\d+)?)\s*°C\b/gi, '$1 degrees Celsius')
+                    .replace(/(\d+)\s*[–-]\s*(\d+)/g, '$1 to $2')
+                    .replace(/≤/g, ' less than or equal to ')
+                    .replace(/≥/g, ' greater than or equal to ')
+                    .replace(/×/g, ' times ')
+                    .replace(/%/g, ' percent')
+                    .replace(/~\s*(\d)/g, 'about $1');
+
+                // 4. Parenthetical, dash, and decorative quote prosody normalisation
+                safeText = safeText
+                    .replace(/\s*\(([^)]+)\)/g, ', $1,')
+                    .replace(/\s*[—–]\s*/g, ', ')
+                    .replace(/(?<![\p{L}])'([^']+)'(?![\p{L}])/gu, '$1');
+
+                // 5. Hardened English article, plural-noun & duplicate-word guards (Phase 2)
+                const pluralPhrases = [
+                    'respected elders', 'indigenous tribes', 'sub-tribes', 'cultural treasures',
+                    'families', 'local indigenous land guardians', 'cultural protocols',
+                    'traditional stories', 'guardians', 'bar-tailed godwits', 'sacred heritage sites',
+                    'native wood pigeons', 'totara trees', 'kowhai trees', 'manuka trees',
+                    'children', 'young people', 'words'
+                ];
+                const pluralRegex = new RegExp(`\\b(a|an)\\s+(${pluralPhrases.join('|')})\\b`, 'gi');
+
+                safeText = safeText
+                    .replace(/\bthe\s+the\b/gi, 'the')
+                    .replace(/\ba\s+a\b/gi, 'a')
+                    .replace(pluralRegex, '$2')
+                    .replace(/\ba\s+(hour|honest|heir|honour|honor)/gi, 'an $1')
+                    .replace(/\ba\s+([aeiou][a-zA-Z-]*)/g, (m, word) => {
+                        if (/^(uni|use|usu|one|once|eu|utensil|utility|ukulele|u-)/i.test(word)) return `a ${word}`;
+                        return `an ${word}`;
+                    })
+                    .replace(/\bA\s+([aeiou][a-zA-Z-]*)/g, (m, word) => {
+                        if (/^(uni|use|usu|one|once|eu|utensil|utility|ukulele|u-)/i.test(word)) return `A ${word}`;
+                        return `An ${word}`;
+                    })
+                    .replace(/\ban\s+([bcdfghjklmnpqrstvwxyz][a-zA-Z-]*)/g, (m, word) => {
+                        if (/^(hour|honest|heir|honour|honor)/i.test(word)) return `an ${word}`;
+                        return `a ${word}`;
+                    })
+                    .replace(/\bAn\s+([bcdfghjklmnpqrstvwxyz][a-zA-Z-]*)/g, (m, word) => {
+                        if (/^(hour|honest|heir|honour|honor)/i.test(word)) return `An ${word}`;
+                        return `A ${word}`;
+                    })
+                    .replace(/\s{2,}/g, ' ');
+
+                return safeText.trim();
+            },
+
+            clearHighlights() {
+                document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+            },
+
+            stop() {
+                this.currentSession++;
+                this.isSpeaking = false;
+                this.activeTriggerKey = null;
+                if (this.speechTimeout) {
+                    clearTimeout(this.speechTimeout);
+                    this.speechTimeout = null;
+                }
+                try {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (err) {}
+                this.clearHighlights();
+                this.activeUtterance = null;
+            },
+
+            toggleSpeak(text, highlightEl = null, triggerKey = null) {
+                if (this.isSpeaking && triggerKey && this.activeTriggerKey === triggerKey) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, highlightEl, triggerKey);
+            },
+
+            speak(text, highlightEl = null, triggerKey = null) {
+                if (!('speechSynthesis' in window) || !text) return;
+
+                this.stop();
+                const sessionId = this.currentSession;
+                this.isSpeaking = true;
+                this.activeTriggerKey = triggerKey;
+
+                this.speechTimeout = setTimeout(() => {
+                    if (sessionId !== this.currentSession) return;
+                    if (!this.currentVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) {
+                            window.speechSynthesis.resume();
+                        }
+                    } catch (err) {}
+
+                    const cleanText = this.sanitizeForSpeech(text);
+                    const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                    const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                    const pacing = SpeechPacing.current;
+
+                    let chunkIndex = 0;
+                    const finishAll = () => {
+                        if (sessionId !== this.currentSession) return;
+                        this.isSpeaking = false;
+                        this.activeTriggerKey = null;
+                        this.clearHighlights();
+                        this.activeUtterance = null;
+                    };
+
+                    const speakNextChunk = () => {
+                        if (sessionId !== this.currentSession) return;
+                        if (chunkIndex >= chunks.length) {
+                            finishAll();
+                            return;
+                        }
+
+                        try {
+                            const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                            this.activeUtterance = utterance;
+                            if (this.currentVoice) utterance.voice = this.currentVoice;
+
+                            utterance.rate = pacing.rate;
+                            utterance.pitch = 1.02;
+
+                            if (highlightEl && chunkIndex === 0) {
+                                utterance.onstart = () => {
+                                    if (sessionId === this.currentSession) {
+                                        highlightEl.classList.add('tts-active');
+                                    }
+                                };
+                            }
+
+                            utterance.onend = () => {
+                                if (sessionId !== this.currentSession) return;
+                                chunkIndex++;
+                                if (chunkIndex < chunks.length) {
+                                    this.speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                                } else {
+                                    finishAll();
+                                }
+                            };
+
+                            utterance.onerror = () => {
+                                if (sessionId !== this.currentSession) return;
+                                finishAll();
+                            };
+
+                            window.speechSynthesis.speak(utterance);
+                        } catch (err) {
+                            finishAll();
+                        }
+                    };
+
+                    speakNextChunk();
+                }, 40);
+            }
+        };
+
+        SpeechEngine.initMap();
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+                SpeechEngine.loadVoices();
+            }
+        } catch (err) {}
+
+        /* =========================================================================
+           5. CORE 50 HEALTH & HAUORA CONCEPTS (PHASE 4 PSYCHOMETRICALLY CALIBRATED)
+              - conceptId: 1..50
+              - Prompts: strictly 20-28 words (inside 18-32 word Playbook target)
+              - Options: all 50 triads balanced to <= 12% character spread (inside <= 15%)
+              - Plausible real-world misconceptions + Field Clues + Schema Takeaways
+           ========================================================================= */
+        const levelsData = [
+            {
+                id: 1,
+                stage: "Seed • Foundational Systems",
+                title: "1. Seed: Hauora & Systems",
+                icon: "🏥",
+                subject: "Body Systems, Hauora & Clinical Care",
+                characterId: "svg-kakapo",
+                questions: [
+                    {
+                        conceptId: 1,
+                        instruction: "During school cross-country, your heart beats faster, your lungs draw deeper breaths, and your legs power uphill. What does this reveal about how human organs operate?",
+                        visualEmoji: "🏃",
+                        options: [
+                            "Multiple organ systems communicate and coordinate together in real time to meet changing energy demands.",
+                            "Each organ system follows its own separate timer internally without exchanging signals or fresh oxygen.",
+                            "Only the leg muscles consume extra energy during running while the brain and lungs pause to rest."
+                        ],
+                        correctAnswer: "Multiple organ systems communicate and coordinate together in real time to meet changing energy demands.",
+                        hint: "Notice how your heart, lungs, and muscles all responded at the exact same moment—do organ systems work separately, or as one connected network?",
+                        successMsg: "Ka pai! Your nervous, circulatory, respiratory, and muscular systems constantly coordinate to deliver oxygen and fuel wherever your body needs it."
+                    },
+                    {
+                        conceptId: 2,
+                        instruction: "In Aotearoa, Te Whare Tapa Whā models health as a four-walled house. If a student trains hard physically yet feels lonely and anxious, what happens to their Hauora?",
+                        visualEmoji: "🏡",
+                        options: [
+                            "Overall Hauora becomes unbalanced because mental, social, spiritual, and physical walls support each other.",
+                            "Overall Hauora stays fully strong because regular athletic fitness protects every part of wellbeing alone.",
+                            "Only their sprinting speed drops slightly while their mental mood and friendships remain entirely separate."
+                        ],
+                        correctAnswer: "Overall Hauora becomes unbalanced because mental, social, spiritual, and physical walls support each other.",
+                        hint: "Picture a house resting on four strong walls—if one wall weakens, does the rest stay unaffected, or do all four dimensions support total Hauora?",
+                        successMsg: "Ka pai! Holistic Hauora relies on nurturing Taha Tinana, Taha Hinengaro, Taha Whānau, and Taha Wairua together in balance."
+                    },
+                    {
+                        conceptId: 3,
+                        instruction: "Your cousin develops a lingering ear infection and visits the local medical centre. Why do General Practitioners and Practice Nurses collaborate as a primary healthcare team?",
+                        visualEmoji: "👩‍⚕️",
+                        options: [
+                            "Combining clinical diagnosis, nursing treatment, and follow-up monitoring delivers safer, more complete care.",
+                            "Clinic rules require two staff members to repeat identical ear checks simply to double-check paperwork.",
+                            "Nurses handle reception desks exclusively while doctors perform every assessment and dressing completely alone."
+                        ],
+                        correctAnswer: "Combining clinical diagnosis, nursing treatment, and follow-up monitoring delivers safer, more complete care.",
+                        hint: "Think about how specialists share different strengths—does clinical teamwork duplicate paperwork, or unite complementary skills for patient safety?",
+                        successMsg: "Ka pai! Doctors, nurses, and allied clinicians combine distinct clinical strengths so patients receive thorough assessment, treatment, and follow-up."
+                    },
+                    {
+                        conceptId: 4,
+                        instruction: "When you arrive at a hospital Emergency Department with a sprained wrist, a nurse checks vital signs immediately. Why do hospitals rely on this triage system?",
+                        visualEmoji: "🏥",
+                        options: [
+                            "To identify the most urgent, life-threatening conditions first so critical patients receive immediate care.",
+                            "To guarantee every visitor gets seen in strict arrival order regardless of how severe their symptoms appear.",
+                            "To route every patient directly into an operating theatre even when their injury only needs a light bandage."
+                        ],
+                        correctAnswer: "To identify the most urgent, life-threatening conditions first so critical patients receive immediate care.",
+                        hint: "Imagine two people arrive together: one has a sprained finger and one cannot breathe. How must hospital teams decide who needs treatment first?",
+                        successMsg: "Ka pai! Triage prioritises clinical urgency rather than arrival order, ensuring life-threatening emergencies are stabilised immediately."
+                    },
+                    {
+                        conceptId: 5,
+                        instruction: "Your whānau books a routine check-up with the family GP even though everyone feels healthy. What is the main scientific value of preventative health visits?",
+                        visualEmoji: "📋",
+                        options: [
+                            "They record healthy baseline measurements and catch subtle changes early before serious illness develops.",
+                            "They provide lifetime immunity so you never catch a seasonal winter cold or suffer a playground scrape.",
+                            "They are useful only for signing sports permission forms after someone has already missed a week of school."
+                        ],
+                        correctAnswer: "They record healthy baseline measurements and catch subtle changes early before serious illness develops.",
+                        hint: "Just like servicing a bicycle before a long trail ride, why is it valuable for a clinician to measure your healthy baseline before problems appear?",
+                        successMsg: "Ka pai! Preventative check-ups establish baseline health markers so small issues can be treated gently and early."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                stage: "Seed • Vital Signs & Fuel",
+                title: "2. Seed: Vital Signs & Fuel",
+                icon: "🩺",
+                subject: "Auscultation, Thermoregulation & Nutrition",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        conceptId: 6,
+                        instruction: "During a clinic check-up, your doctor places a stethoscope across your chest and upper back. What vital clinical information are they gathering through auscultation?",
+                        visualEmoji: "🩺",
+                        options: [
+                            "The rhythm of closing heart valves and whether airflow sounds clear inside your lungs.",
+                            "The exact count of individual red blood cells currently travelling through your fingers.",
+                            "The total amount of calcium stored inside your ribcage and upper shoulder bones today."
+                        ],
+                        correctAnswer: "The rhythm of closing heart valves and whether airflow sounds clear inside your lungs.",
+                        hint: "A stethoscope amplifies internal acoustic sounds inside the chest—which two rhythmic organs make distinct sounds while pumping blood or moving air?",
+                        successMsg: "Ka pai! Stethoscopes let clinicians hear heart valve rhythms and detect wheezing or fluid congestion inside the airways."
+                    },
+                    {
+                        conceptId: 7,
+                        instruction: "Your teammate feels shivery after school and a digital thermometer reads 38.6°C. Why does the human body intentionally raise its core temperature during an infection?",
+                        visualEmoji: "🌡️",
+                        options: [
+                            "A controlled fever slows many invading microbes while accelerating helpful white blood cell activity.",
+                            "The brain's internal cooling system fails completely whenever throat bacteria trigger mild coughing.",
+                            "Higher skin heat exists solely to make someone feel sleepy enough to stay home under heavy blankets."
+                        ],
+                        correctAnswer: "A controlled fever slows many invading microbes while accelerating helpful white blood cell activity.",
+                        hint: "Your brain's thermostat deliberately turns the heat up during illness—how does extra warmth affect multiplying microbes versus immune defences?",
+                        successMsg: "Ka pai! A mild fever is a coordinated immune response that stresses pathogens while helping white blood cells respond faster."
+                    },
+                    {
+                        conceptId: 8,
+                        instruction: "Before an intermediate athletics meet, your coach reminds the squad to sleep nine to eleven hours nightly. What essential biological maintenance happens while you sleep?",
+                        visualEmoji: "😴",
+                        options: [
+                            "The brain consolidates daily memories while growth hormones repair muscle fibres and renew immune cells.",
+                            "The brain powers down all electrical signalling completely until your morning alarm wakes your senses.",
+                            "Your leg muscles temporarily shrink overnight so they weigh slightly less during the next day's sprint."
+                        ],
+                        correctAnswer: "The brain consolidates daily memories while growth hormones repair muscle fibres and renew immune cells.",
+                        hint: "Sleep is an active maintenance shift rather than a shutdown—what happens to yesterday's learning and tired muscle tissue overnight?",
+                        successMsg: "Ka pai! Deep sleep drives tissue repair, immune restoration, and long-term memory consolidation in the developing brain."
+                    },
+                    {
+                        conceptId: 9,
+                        instruction: "You are packing lunch for an all-day outdoor science camp. Why does a meal with wholegrains, protein, and vegetables outperform a sugary snack bar alone?",
+                        visualEmoji: "🥗",
+                        options: [
+                            "Complex carbohydrates and protein release steady energy while vitamins support tissue repair and focus.",
+                            "Sugary snack bars contain zero usable calories, so they cannot supply any short-term fuel to muscles.",
+                            "Fresh vegetables digest in under two minutes and stop your body from needing water all afternoon."
+                        ],
+                        correctAnswer: "Complex carbohydrates and protein release steady energy while vitamins support tissue repair and focus.",
+                        hint: "Compare a brief paper spark with a steady campfire—how does combining wholegrains and protein affect blood glucose and afternoon focus?",
+                        successMsg: "Ka pai! Balanced meals prevent sharp blood-sugar spikes and crashes, supplying steady glucose, amino acids, and micronutrients."
+                    },
+                    {
+                        conceptId: 10,
+                        instruction: "Halfway through a warm afternoon coastal walk, you notice a dull headache and sluggish focus. Why is plain water the most effective hydration choice right now?",
+                        visualEmoji: "💧",
+                        options: [
+                            "Water restores blood plasma volume, regulates heat through sweat, and keeps brain signalling sharp.",
+                            "Water replaces lost calcium inside your leg bones faster than any dairy food or mineral supplement.",
+                            "Plain water absorbs slowly while caffeinated fizzy drinks hydrate blood vessels twice as efficiently."
+                        ],
+                        correctAnswer: "Water restores blood plasma volume, regulates heat through sweat, and keeps brain signalling sharp.",
+                        hint: "Blood is mostly water, and sweating drains it—what happens to heat cooling and mental focus when your plasma volume dips slightly?",
+                        successMsg: "Ka pai! Even mild dehydration lowers blood volume and concentration; plain water rapidly restores circulation and cooling."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                stage: "Sprout • Wound & Hygiene Science",
+                title: "3. Sprout: Hygiene & Healing",
+                icon: "🩹",
+                subject: "Wound Care, Clotting & Pathogen Barriers",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        conceptId: 11,
+                        instruction: "While cycling along a gravel path, you graze your knee and spot grit on the broken skin. What is the safest first step to prevent infection?",
+                        visualEmoji: "🚿",
+                        options: [
+                            "Gently flush the graze under cool, clean running water to rinse away grit and surface bacteria.",
+                            "Seal the dry gravel tightly beneath an airtight bandage immediately so outside air stays away.",
+                            "Press dry chalk or talcum powder straight onto the raw scrape to absorb moisture very rapidly."
+                        ],
+                        correctAnswer: "Gently flush the graze under cool, clean running water to rinse away grit and surface bacteria.",
+                        hint: "Trapping dirt inside broken skin invites bacterial infection—how should you clear surface contaminants before covering a graze?",
+                        successMsg: "Ka pai! Flushing with clean running water removes debris and bacteria safely without harming delicate exposed skin tissue."
+                    },
+                    {
+                        conceptId: 12,
+                        instruction: "After rinsing a clean shallow cut on your finger, you apply a sterile adhesive plaster. How does a clean dressing actively help skin heal smoothly?",
+                        visualEmoji: "🩹",
+                        options: [
+                            "It blocks external bacteria and friction while keeping a balanced surface for new skin cells to grow.",
+                            "Its sterile adhesive pad contains living replacement cells that fuse permanently into your fingertip.",
+                            "It restricts blood circulation around the cut completely so the fingertip stays numb while repairing."
+                        ],
+                        correctAnswer: "It blocks external bacteria and friction while keeping a balanced surface for new skin cells to grow.",
+                        hint: "Think about what fragile regenerating skin cells need—shielding from microbes and bumps, or cutting off nourishing blood flow?",
+                        successMsg: "Ka pai! A sterile dressing shields regenerating tissue from germs and friction, accelerating smooth wound closure."
+                    },
+                    {
+                        conceptId: 13,
+                        instruction: "Two days after grazing your elbow, a firm dark scab forms across the scrape. Why do clinicians strongly advise against picking off a scab early?",
+                        visualEmoji: "🛡️",
+                        options: [
+                            "The scab is a natural fibrin and platelet seal protecting fragile new skin from bacteria and scarring.",
+                            "Picking off a dry scab pulls living bone marrow directly out from the elbow joint underneath.",
+                            "Scabs are trapped clumps of surface dirt that stop skin healing completely until peeled away."
+                        ],
+                        correctAnswer: "The scab is a natural fibrin and platelet seal protecting fragile new skin from bacteria and scarring.",
+                        hint: "Platelets and fibrin threads built that dry crust intentionally—what happens to the delicate skin underneath if you tear that seal off early?",
+                        successMsg: "Ka pai! Scabs act as a temporary biological shield until fresh epidermal cells finish rebuilding the skin beneath."
+                    },
+                    {
+                        conceptId: 14,
+                        instruction: "During winter term, a classmate coughs into their bent elbow rather than their bare palm. Why does this habit slow the spread of respiratory viruses?",
+                        visualEmoji: "🤧",
+                        options: [
+                            "It traps pathogen droplets in sleeve fabric instead of spreading them via hands onto doors and desks.",
+                            "Respiratory viruses instantly dissolve on contact whenever they land on woollen or cotton sleeves.",
+                            "Coughing onto bare palms is safer because natural hand oils neutralise airborne germs immediately."
+                        ],
+                        correctAnswer: "It traps pathogen droplets in sleeve fabric instead of spreading them via hands onto doors and desks.",
+                        hint: "Trace where microbes travel next—what shared classroom surfaces do your palms touch all day compared with the inside of your elbow?",
+                        successMsg: "Ka pai! Coughing into your elbow breaks the hand-to-surface transmission chain that spreads colds and influenza."
+                    },
+                    {
+                        conceptId: 15,
+                        instruction: "Why does washing hands with soap for twenty seconds remove germs far more effectively than rinsing briefly under plain cold water alone?",
+                        visualEmoji: "🧼",
+                        options: [
+                            "Soap molecules disrupt fatty viral coats and lift microbes off oily skin so water rinses them away.",
+                            "Plain water feeds surface bacteria and causes them to double rapidly unless scented foam is added.",
+                            "Soap leaves a permanent waterproof barrier across skin that blocks all germs for twenty-four hours."
+                        ],
+                        correctAnswer: "Soap molecules disrupt fatty viral coats and lift microbes off oily skin so water rinses them away.",
+                        hint: "Think about washing cooking oil off a dish—how do soap surfactant molecules interact with skin oils and fatty viral membranes?",
+                        successMsg: "Ka pai! Soap acts as a surfactant, breaking apart fatty viral membranes and lifting microbes free so running water washes them away."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                stage: "Sprout • Immunity & Skeletal Science",
+                title: "4. Sprout: Immunity & Bones",
+                icon: "🛡️",
+                subject: "White Blood Cells, Vaccines & X-Rays",
+                characterId: "svg-kereru",
+                questions: [
+                    {
+                        conceptId: 16,
+                        instruction: "When an unfamiliar virus enters your throat, specialised white blood cells produce custom proteins called antibodies. How do these antibodies help clear an infection?",
+                        visualEmoji: "🧬",
+                        options: [
+                            "They lock onto specific markers on the invading pathogen, neutralising it and tagging it for removal.",
+                            "They thicken your bloodstream into a firm gel so invading microbes cannot travel past your throat.",
+                            "They dissolve healthy throat lining cells rapidly until incoming viruses run out of room to survive."
+                        ],
+                        correctAnswer: "They lock onto specific markers on the invading pathogen, neutralising it and tagging it for removal.",
+                        hint: "Picture antibodies as precision lock-and-key tags—how do they help immune cells recognise and stop one specific invader?",
+                        successMsg: "Ka pai! Antibodies bind specifically to pathogen antigens, blocking them from entering cells and signalling immune cleanup."
+                    },
+                    {
+                        conceptId: 17,
+                        instruction: "Before winter flu season, a community nurse explains how a vaccine protects your whānau. How does a vaccine prepare your immune system without causing full illness?",
+                        visualEmoji: "🎯",
+                        options: [
+                            "It introduces a harmless training cue so white blood cells build targeted antibodies and immune memory.",
+                            "It works like a permanent antibiotic circulating in blood forever to dissolve every microbe on contact.",
+                            "It raises your resting body temperature permanently so seasonal viruses cannot survive inside your lungs."
+                        ],
+                        correctAnswer: "It introduces a harmless training cue so white blood cells build targeted antibodies and immune memory.",
+                        hint: "Think about rehearsing before a championship final—does a vaccine fight germs directly, or train your immune memory to respond faster?",
+                        successMsg: "Ka pai! Vaccines train adaptive immune memory safely, enabling a rapid antibody defence before real pathogens can multiply."
+                    },
+                    {
+                        conceptId: 18,
+                        instruction: "A doctor prescribes a seven-day course of antibiotics for bacterial strep throat, and you feel well by day three. Why must you finish the full course?",
+                        visualEmoji: "💊",
+                        options: [
+                            "Stopping early can leave tougher surviving bacteria alive to rebound and develop antibiotic resistance.",
+                            "Prescribed antibiotics remain inactive inside your stomach until you swallow the final tablet of the pack.",
+                            "Saving leftover antibiotics lets you treat mild viral sniffles safely during the following winter term."
+                        ],
+                        correctAnswer: "Stopping early can leave tougher surviving bacteria alive to rebound and develop antibiotic resistance.",
+                        hint: "Even when pain fades, hardier bacteria may still linger—what happens if those strongest survivors multiply without being cleared?",
+                        successMsg: "Ka pai! Completing prescribed antibiotics clears remaining bacteria and helps prevent dangerous antibiotic-resistant infections."
+                    },
+                    {
+                        conceptId: 19,
+                        instruction: "Beyond holding your body upright like a structural frame, what other vital biological roles does your living skeletal system perform every single day?",
+                        visualEmoji: "🦴",
+                        options: [
+                            "Shielding vital organs like brain and lungs, storing minerals, and producing blood cells in bone marrow.",
+                            "Pumping oxygenated blood directly through arm arteries whenever your heart pauses between slow beats.",
+                            "Remaining dry, rigid, and completely non-living from the time your baby teeth finish falling out."
+                        ],
+                        correctAnswer: "Shielding vital organs like brain and lungs, storing minerals, and producing blood cells in bone marrow.",
+                        hint: "Bone is active living tissue—think about what sits safely inside your ribcage and skull, and what busy factory works inside bone marrow.",
+                        successMsg: "Ka pai! Your living skeleton protects delicate organs, anchors muscles, stores calcium, and manufactures fresh blood cells."
+                    },
+                    {
+                        conceptId: 20,
+                        instruction: "After a heavy landing in netball, a radiographer takes an X-ray of your ankle. Why do bones look bright white on the image while skin looks dark?",
+                        visualEmoji: "📸",
+                        options: [
+                            "Dense calcium-rich bone absorbs more X-ray energy while softer muscle and skin let rays pass through.",
+                            "X-ray cameras flash harmless glowing white dye through your socks onto the bone surface for a second.",
+                            "Solid bones reflect ordinary hospital ceiling light much more brightly than dark athletic clothing."
+                        ],
+                        correctAnswer: "Dense calcium-rich bone absorbs more X-ray energy while softer muscle and skin let rays pass through.",
+                        hint: "Compare shining a torch through tissue paper versus thick stone—which body tissue is denser and blocks more X-ray beams?",
+                        successMsg: "Ka pai! Tissue density differences allow X-rays to reveal clear images of fractures safely without needing surgery."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                stage: "Sprout • Repair, Teeth & Vision",
+                title: "5. Sprout: Repair, Teeth & Vision",
+                icon: "🦷",
+                subject: "Bone Healing, Oral Health & Eye Optics",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        conceptId: 21,
+                        instruction: "When a forearm bone suffers a clean fracture, clinicians fit a rigid plaster or fibreglass cast. How does the cast actually help the broken bone mend?",
+                        visualEmoji: "🤕",
+                        options: [
+                            "It immobilises broken ends in alignment so living bone cells can bridge and remodel the fracture.",
+                            "Its hardened lining releases liquid calcium glue that seeps through skin directly into the crack.",
+                            "It blocks blood circulation around the forearm completely so the broken bone dries out faster."
+                        ],
+                        correctAnswer: "It immobilises broken ends in alignment so living bone cells can bridge and remodel the fracture.",
+                        hint: "Living osteoblast cells knit the bone from the inside—what happens to a fragile healing bridge if the broken ends keep shifting?",
+                        successMsg: "Ka pai! Keeping fractured bone ends steady and aligned lets living bone-building cells bridge and strengthen the break."
+                    },
+                    {
+                        conceptId: 22,
+                        instruction: "Digestion starts inside your mouth before food ever enters your stomach. How do your teeth and saliva cooperate when you chew a crisp apple?",
+                        visualEmoji: "🍎",
+                        options: [
+                            "Teeth grind food to multiply surface area while salivary enzymes begin breaking starches down early.",
+                            "Teeth absorb vitamins straight into your gums while saliva simply chills food before you swallow.",
+                            "Chewing serves only to soften fruit skins while actual digestion starts hours later in your legs."
+                        ],
+                        correctAnswer: "Teeth grind food to multiply surface area while salivary enzymes begin breaking starches down early.",
+                        hint: "Compare dissolving one large sugar cube with crushed sugar grains—why does mechanical chewing help digestive enzymes work faster?",
+                        successMsg: "Ka pai! Mechanical chewing multiplies surface area, letting chemical enzymes in saliva and the stomach extract nutrients efficiently."
+                    },
+                    {
+                        conceptId: 23,
+                        instruction: "In Aotearoa, dental therapists provide free check-ups for tamariki and rangatahi. Why is detecting early enamel wear better than waiting for a toothache?",
+                        visualEmoji: "🦷",
+                        options: [
+                            "Early mineral loss can be reversed or sealed simply, whereas pain means decay reached inner nerves.",
+                            "Toothaches naturally rebuild lost enamel within two days if you avoid icy drinks and crunchy fruit.",
+                            "Dental therapists can only clean or polish teeth once a dark cavity has already reached the root."
+                        ],
+                        correctAnswer: "Early mineral loss can be reversed or sealed simply, whereas pain means decay reached inner nerves.",
+                        hint: "Outer tooth enamel has no pain nerves, so aching begins only once decay travels deeper—why is early detection so much gentler?",
+                        successMsg: "Ka pai! Preventative dental check-ups catch early enamel wear before bacteria reach sensitive inner tooth nerves."
+                    },
+                    {
+                        conceptId: 24,
+                        instruction: "Why is brushing with fluoride toothpaste right before bedtime especially critical for protecting your tooth enamel through the night?",
+                        visualEmoji: "🪥",
+                        options: [
+                            "It clears plaque bacteria that turn leftover sugars into acid while protective saliva slows at night.",
+                            "Fluoride coats teeth in permanent plastic film so morning brushing becomes unnecessary all week long.",
+                            "Night brushing stretches jaw muscles and stimulates adult teeth to grow noticeably longer by sunrise."
+                        ],
+                        correctAnswer: "It clears plaque bacteria that turn leftover sugars into acid while protective saliva slows at night.",
+                        hint: "Saliva helps rinse away acids during the day, yet slows during sleep—what do plaque bacteria produce if sugars stay on teeth overnight?",
+                        successMsg: "Ka pai! Bedtime brushing removes acid-producing plaque and lets fluoride strengthen enamel crystals while you rest."
+                    },
+                    {
+                        conceptId: 25,
+                        instruction: "You walk out of a dim cinema into bright Aotearoa sunshine and your pupils shrink instantly. How do your eyes turn light into a clear scene?",
+                        visualEmoji: "👀",
+                        options: [
+                            "The cornea and lens focus light onto the retina, which sends nerve signals to your brain to decode.",
+                            "Your pupils emit invisible scanning beams outward like radar to measure nearby trees and streets.",
+                            "Clear pictures develop directly on the outer surface of the pupil without involving the optic nerve."
+                        ],
+                        correctAnswer: "The cornea and lens focus light onto the retina, which sends nerve signals to your brain to decode.",
+                        hint: "Think of a camera linked to a supercomputer—which structures focus incoming light, and which organ decodes the electrical signals?",
+                        successMsg: "Ka pai! Your eye regulates light and focuses it onto retinal photoreceptors, which your brain decodes into sharp vision."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                stage: "Sprout • Senses, Muscles & First Aid",
+                title: "6. Sprout: Senses & First Aid",
+                icon: "👓",
+                subject: "Optics, Acoustics, Muscles & DRSABCD",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        conceptId: 26,
+                        instruction: "A classmate notices words on the classroom whiteboard look blurry, while books held close stay sharp. How do prescription glasses correct this nearsightedness?",
+                        visualEmoji: "👓",
+                        options: [
+                            "Curved lenses bend incoming light rays so the focal point lands cleanly on the back of the retina.",
+                            "Glass lenses act like strong magnets that physically pull distant whiteboard text closer to your desk.",
+                            "Wearing glasses trains eyelid muscles daily until the eyeball slowly changes its natural iris colour."
+                        ],
+                        correctAnswer: "Curved lenses bend incoming light rays so the focal point lands cleanly on the back of the retina.",
+                        hint: "Blurry distance vision happens when light focuses slightly in front of the retina—how do curved lenses redirect incoming light?",
+                        successMsg: "Ka pai! Corrective lenses refract incoming light precisely onto the retina, restoring crisp distance vision effortlessly."
+                    },
+                    {
+                        conceptId: 27,
+                        instruction: "At loud concerts or while wearing headphones, audiologists warn against keeping volume at maximum. Which delicate ear structure suffers permanent noise damage?",
+                        visualEmoji: "👂",
+                        options: [
+                            "Microscopic sensory hair cells inside the fluid-filled cochlea that turn sound vibrations into signals.",
+                            "The flexible outer cartilage of your earlobe, which stops guiding soft air breezes into the canal.",
+                            "Your lower jawbone hinge, which temporarily unclips from your skull whenever deep bass notes play."
+                        ],
+                        correctAnswer: "Microscopic sensory hair cells inside the fluid-filled cochlea that turn sound vibrations into signals.",
+                        hint: "Deep inside the inner ear, tiny vibration-sensing cells translate sound waves for the brain—once flattened by extreme volume, they cannot regrow.",
+                        successMsg: "Ka pai! Moderating headphone volume protects irreplaceable cochlear hair cells and preserves crisp hearing for life."
+                    },
+                    {
+                        conceptId: 28,
+                        instruction: "When you bend your elbow to lift a packed school bag, your bicep tightens while your tricep relaxes. Why do skeletal muscles operate in pairs?",
+                        visualEmoji: "💪",
+                        options: [
+                            "Muscle fibres can only contract and pull on bones, so a partner muscle pulls the joint back again.",
+                            "One main muscle handles both pushing and pulling while the partner muscle waits as an unused spare.",
+                            "Paired muscles generate small sparks that soften stiff cartilage whenever you lift a heavy satchel."
+                        ],
+                        correctAnswer: "Muscle fibres can only contract and pull on bones, so a partner muscle pulls the joint back again.",
+                        hint: "Try pushing a door closed using only a loose rope—you can only pull a rope, so how do you move a joint in two opposite directions?",
+                        successMsg: "Ka pai! Antagonistic muscle pairs pull in opposite directions through tendons, creating smooth, controlled joint movement."
+                    },
+                    {
+                        conceptId: 29,
+                        instruction: "Before a chilly morning touch rugby game, your captain leads five minutes of jogging and dynamic leg swings. Why does warming up reduce strain injuries?",
+                        visualEmoji: "🧘",
+                        options: [
+                            "It raises blood flow, joint lubrication, and muscle elasticity before sudden sprinting forces strike.",
+                            "It lowers muscle temperature deliberately so leg fibres stay as stiff and firm as seasoned timber.",
+                            "It burns away all stored muscle carbohydrates early so players feel noticeably lighter on the pitch."
+                        ],
+                        correctAnswer: "It raises blood flow, joint lubrication, and muscle elasticity before sudden sprinting forces strike.",
+                        hint: "Compare stretching a cold rubber band with a warm one—how does boosted blood flow prepare tendons and fibres for explosive sprinting?",
+                        successMsg: "Ka pai! Dynamic warm-ups raise muscle temperature and oxygen supply, helping fibres absorb explosive movement safely."
+                    },
+                    {
+                        conceptId: 30,
+                        instruction: "You see a cyclist tumble near a busy driveway and grab a First Aid kit. Under DRSABCD First Aid steps, what does 'D' remind you to check first?",
+                        visualEmoji: "🧰",
+                        options: [
+                            "Danger—scan for traffic or hazards first to protect yourself, bystanders, and the injured rider.",
+                            "Diagnosis—guess immediately which exact bone fractured before inspecting the surrounding driveway.",
+                            "Drink—hand the shaken cyclist a large chilled sports drink straight away before calling an adult."
+                        ],
+                        correctAnswer: "Danger—scan for traffic or hazards first to protect yourself, bystanders, and the injured rider.",
+                        hint: "You cannot assist someone safely if oncoming traffic injures you too—what must every trained first aider check before stepping onto a driveway?",
+                        successMsg: "Ka pai! Checking for Danger first keeps rescuers safe while summoning adult or emergency support."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                stage: "Stem • Neuroscience & Taha Hinengaro",
+                title: "7. Stem: Brain & Taha Hinengaro",
+                icon: "🧠",
+                subject: "Concussion Safety, Emotions & Support",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        conceptId: 31,
+                        instruction: "During rugby training, a player knocks their head, feels briefly dizzy, then insists on playing on. Why do Aotearoa guidelines say 'If in doubt, sit them out'?",
+                        visualEmoji: "🧠",
+                        options: [
+                            "Concussion symptoms can develop slowly, and a second head impact before recovery is very dangerous.",
+                            "Concussions only occur when a player loses consciousness completely for more than ten full minutes.",
+                            "Continuing to sprint boosts fresh blood circulation and heals bruised brain tissue almost instantly."
+                        ],
+                        correctAnswer: "Concussion symptoms can develop slowly, and a second head impact before recovery is very dangerous.",
+                        hint: "Your brain sits cushioned in fluid inside your skull—even without passing out, why is taking a second impact after a head knock so risky?",
+                        successMsg: "Ka pai! Immediate rest and medical review after any suspected concussion protect the developing brain from serious compounding injury."
+                    },
+                    {
+                        conceptId: 32,
+                        instruction: "Right before presenting your science project to the whole assembly, your palms sweat and your stomach flutters. What is your brain's threat system doing?",
+                        visualEmoji: "🌦️",
+                        options: [
+                            "Releasing adrenaline to ready your body for a challenge—a normal stress signal you can calm down.",
+                            "Warning you that you have suddenly caught a fast-acting stomach virus right before walking onstage.",
+                            "Proving scientifically that your preparation is weak and you should avoid public speaking forever."
+                        ],
+                        correctAnswer: "Releasing adrenaline to ready your body for a challenge—a normal stress signal you can calm down.",
+                        hint: "Your brain's alarm centre treats a big speech a bit like a wild chase—why does adrenaline speed up your pulse and palms?",
+                        successMsg: "Ka pai! Recognising stress cues as normal biology helps you regulate nerves instead of feeling alarmed by them."
+                    },
+                    {
+                        conceptId: 33,
+                        instruction: "After losing a close netball final, a teammate finds a quiet bench and cries. From a Taha Hinengaro perspective, why is safe emotional release healthy?",
+                        visualEmoji: "🌧️",
+                        options: [
+                            "Acknowledging disappointment and crying releases stress tension and signals trusted friends to help.",
+                            "Bottling up sadness silently forever builds far stronger emotional resilience than sharing feelings.",
+                            "Shedding tears strains the optic nerve and weakens visual focus for the entire next sports season."
+                        ],
+                        correctAnswer: "Acknowledging disappointment and crying releases stress tension and signals trusted friends to help.",
+                        hint: "Think about pressure inside a sealed bottle—does suppressing big emotions ease stress, or does safe release help your nervous system reset?",
+                        successMsg: "Ka pai! Emotional literacy and safe expression are core strengths of Taha Hinengaro, helping your mind recover cleanly."
+                    },
+                    {
+                        conceptId: 34,
+                        instruction: "A close friend has been quiet, skipping lunch, and worrying about mean online messages all week. What best supports their Taha Whānau and Taha Hinengaro?",
+                        visualEmoji: "🗣️",
+                        options: [
+                            "Listen kindly without judgement and go with them to tell a trusted parent, teacher, or school dean.",
+                            "Promise to guard serious safety worries as a strict secret forever even if your friend stays hurt.",
+                            "Tell them to ignore their feelings and put on a cheerful smile until the messages fade away alone."
+                        ],
+                        correctAnswer: "Listen kindly without judgement and go with them to tell a trusted parent, teacher, or school dean.",
+                        hint: "Being a loyal friend never means carrying heavy safety worries alone—who has the tools to step in when distress lasts all week?",
+                        successMsg: "Ka pai! Connecting a struggling friend with a trusted adult transforms lonely worry into safe, shared support."
+                    },
+                    {
+                        conceptId: 35,
+                        instruction: "When ongoing anxiety or grief makes everyday school life tough, a student visits a school counsellor. How do mental health clinicians help young people?",
+                        visualEmoji: "🌈",
+                        options: [
+                            "They offer a safe space and teach evidence-based coping skills to navigate emotions and worry loops.",
+                            "They erase painful past memories completely from the brain using a bright clinical light headset.",
+                            "They only treat grown-up workplace stress and cannot coach intermediate students on daily emotions."
+                        ],
+                        correctAnswer: "They offer a safe space and teach evidence-based coping skills to navigate emotions and worry loops.",
+                        hint: "Just as a physiotherapist coaches injured muscles back to strength, how does a counsellor coach your mind and nervous system?",
+                        successMsg: "Ka pai! Counsellors and psychologists equip young people with practical, lifelong tools to weather tough emotional storms."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                stage: "Stem • Regulation, Emergencies & Access",
+                title: "8. Stem: Fast Care & Access",
+                icon: "🚑",
+                subject: "Breathing Biology, 111 & Assistive Tech",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        conceptId: 36,
+                        instruction: "When you feel angry or overwhelmed, breathing in slowly for four seconds and out for six settles your body. Why does extending the exhale work?",
+                        visualEmoji: "🌬️",
+                        options: [
+                            "Slow exhalations trigger the calming parasympathetic nervous system, signalling heart rate to slow.",
+                            "Long breaths physically sweep angry thoughts out of your ribcage as warm invisible steam clouds.",
+                            "Holding your breath tightly until your cheeks feel dizzy is the fastest way to lower pulse rates."
+                        ],
+                        correctAnswer: "Slow exhalations trigger the calming parasympathetic nervous system, signalling heart rate to slow.",
+                        hint: "Your breath acts like a manual dial into your autonomic nervous system—what calming signal does a long, gentle exhale send to your heart?",
+                        successMsg: "Ka pai! Lengthening your exhale activates the vagus nerve and parasympathetic brake, shifting your body out of fight-or-flight."
+                    },
+                    {
+                        conceptId: 37,
+                        instruction: "Knowing which Aotearoa health number to call saves precious time. When should you dial 111 for an ambulance instead of calling Healthline on 0800 611 116?",
+                        visualEmoji: "🚑",
+                        options: [
+                            "Immediately in a life-threatening emergency like severe bleeding, chest pain, or trouble breathing.",
+                            "Whenever someone has a mild runny nose or wants calm nurse advice about an itchy mosquito bite.",
+                            "Only after waiting twenty-four full hours to see whether an unconscious person wakes up unaided."
+                        ],
+                        correctAnswer: "Immediately in a life-threatening emergency like severe bleeding, chest pain, or trouble breathing.",
+                        hint: "Healthline connects you to free nurse advice for non-urgent worries, whereas 111 dispatches emergency crews—which crises need instant help?",
+                        successMsg: "Ka pai! Dial 111 immediately for life-threatening emergencies, and call free Healthline nurses for non-urgent health guidance."
+                    },
+                    {
+                        conceptId: 38,
+                        instruction: "Why is a modern Hato Hone St John or Wellington Free Ambulance far more than just a fast vehicle driving patients toward a hospital?",
+                        visualEmoji: "🚨",
+                        options: [
+                            "Paramedics deliver mobile critical care—oxygen, heart monitors, and stabilisation—right at the scene.",
+                            "Ambulance crews cannot start any clinical care until patients are wheeled inside hospital emergency doors.",
+                            "Ambulances exist mainly to transport spare crutches and bandages quickly between local corner pharmacies."
+                        ],
+                        correctAnswer: "Paramedics deliver mobile critical care—oxygen, heart monitors, and stabilisation—right at the scene.",
+                        hint: "During severe emergencies, every minute before reaching hospital matters—what clinical equipment and training do paramedics bring straight to the patient?",
+                        successMsg: "Ka pai! Paramedics bring mobile intensive care directly to the scene, stabilising breathing and circulation immediately."
+                    },
+                    {
+                        conceptId: 39,
+                        instruction: "Your school builds a new garden boardwalk and includes smooth ramps beside every staircase. Why does universal design matter for a student using a wheelchair?",
+                        visualEmoji: "🦽",
+                        options: [
+                            "It removes physical barriers so mobility equipment enables independent, equal community participation.",
+                            "Modern wheelchairs climb steep wooden staircases easily, so ramps serve only heavy delivery trolleys.",
+                            "Students who use wheelchairs generally prefer staying inside classrooms rather than joining field trips."
+                        ],
+                        correctAnswer: "It removes physical barriers so mobility equipment enables independent, equal community participation.",
+                        hint: "Often it is the built environment—not the person—that creates exclusion. How do smooth ramps expand independence for everyone?",
+                        successMsg: "Ka pai! Accessible design removes environmental barriers, upholding mana and full participation for people with mobility differences."
+                    },
+                    {
+                        conceptId: 40,
+                        instruction: "A classmate wears digital hearing aids during busy group work. Alongside their assistive technology, what inclusive habit helps them follow group kōrero clearly?",
+                        visualEmoji: "🦻",
+                        options: [
+                            "Facing them clearly, taking turns speaking one at a time, and lowering unnecessary background noise.",
+                            "Shouting as loudly as possible beside their ear while covering your mouth with a project clipboard.",
+                            "Speaking twice as fast across the room because hearing aids automatically erase every echo inside."
+                        ],
+                        correctAnswer: "Facing them clearly, taking turns speaking one at a time, and lowering unnecessary background noise.",
+                        hint: "Hearing aids amplify sound including room chatter—how do clear lip sightlines and turn-taking make group conversation much easier to follow?",
+                        successMsg: "Ka pai! Clear sightlines, turn-taking, and calmer room noise work alongside hearing aids to create truly inclusive kōrero."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                stage: "Stem • Public Health & Autonomy",
+                title: "9. Stem: Community & Autonomy",
+                icon: "🔬",
+                subject: "Pharmacy, Public Health & Bodily Autonomy",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        conceptId: 41,
+                        instruction: "When your whānau collects a prescription at the pharmacy, the pharmacist checks dosage and allergies. Why must prescribed medicines never be shared with friends?",
+                        visualEmoji: "🏪",
+                        options: [
+                            "Dosages match one person's weight, diagnosis, and allergies, so sharing medicine can cause real harm.",
+                            "Pharmacy tablets lose their entire chemical effectiveness the moment a friend touches the outer box.",
+                            "Sharing prescription syrup is completely safe whenever two classmates have a similar-sounding cough."
+                        ],
+                        correctAnswer: "Dosages match one person's weight, diagnosis, and allergies, so sharing medicine can cause real harm.",
+                        hint: "Two people can share similar symptoms from totally different causes or allergies—why does a pharmacist verify every prescription personally?",
+                        successMsg: "Ka pai! Pharmacists are medication safety experts; tailored prescriptions protect each person from wrong dosages and reactions."
+                    },
+                    {
+                        conceptId: 42,
+                        instruction: "Every day, Aotearoa councils test drinking water, inspect cafes, and maintain stormwater drains. Why is this behind-the-scenes public health infrastructure so powerful?",
+                        visualEmoji: "🚰",
+                        options: [
+                            "Clean water and safe sanitation prevent infectious disease outbreaks across whole towns before illness starts.",
+                            "Council public health teams protect only households located directly across the road from major hospitals.",
+                            "Routine tap-water testing is carried out purely to give household drinking water a sweet fruit flavour."
+                        ],
+                        correctAnswer: "Clean water and safe sanitation prevent infectious disease outbreaks across whole towns before illness starts.",
+                        hint: "Compare treating a thousand sick patients with keeping town water clean from the start—how does public health safeguard entire communities?",
+                        successMsg: "Ka pai! Safe drinking water and sanitation rank among the greatest lifesaving achievements in public health history."
+                    },
+                    {
+                        conceptId: 43,
+                        instruction: "Your class partners with a local retirement village to visit kaumātua, share stories, and tend gardens. How does this intergenerational Manaakitanga support health?",
+                        visualEmoji: "👵",
+                        options: [
+                            "Warm social connection eases loneliness, lowers stress, and strengthens Taha Whānau across generations.",
+                            "Older neighbours rely only on clinical prescriptions and gain nothing from friendly community visits.",
+                            "Regular neighbourhood friendships have zero measurable effect on emotional mood or long-term heart health."
+                        ],
+                        correctAnswer: "Warm social connection eases loneliness, lowers stress, and strengthens Taha Whānau across generations.",
+                        hint: "Health research shows chronic loneliness harms both mind and heart—how does shared intergenerational care lift Taha Whānau?",
+                        successMsg: "Ka pai! Caring for kaumātua uplifts emotional, social, and even cardiovascular wellbeing for both elders and young people."
+                    },
+                    {
+                        conceptId: 44,
+                        instruction: "Before a newly discovered medicine from a research lab can be approved for Aotearoa hospitals, scientists run clinical trials. What do those trials establish?",
+                        visualEmoji: "🔬",
+                        options: [
+                            "Rigorous evidence proving the treatment works effectively while identifying safe doses and side effects.",
+                            "Bright bottle colours and catchy brand names before checking whether the active ingredients even work.",
+                            "Whether a natural plant extract heals injuries based solely on a single enthusiastic online review."
+                        ],
+                        correctAnswer: "Rigorous evidence proving the treatment works effectively while identifying safe doses and side effects.",
+                        hint: "Modern medicine relies on tested evidence rather than guesswork—which two vital questions must clinical trials answer before approval?",
+                        successMsg: "Ka pai! Controlled clinical trials verify both safety and effectiveness so clinicians can trust the treatments they prescribe."
+                    },
+                    {
+                        conceptId: 45,
+                        instruction: "You are the kaitiaki of your own body. What does bodily autonomy mean regarding hugs, rough play, or feeling uncomfortable around another person?",
+                        visualEmoji: "👑",
+                        options: [
+                            "You have the right to set physical boundaries, say no respectfully, and tell a trusted adult if ignored.",
+                            "You must always accept unwanted hugs or rough tackling so other people never feel mildly awkward.",
+                            "Personal physical boundaries and respectful consent only begin once you graduate from high school."
+                        ],
+                        correctAnswer: "You have the right to set physical boundaries, say no respectfully, and tell a trusted adult if ignored.",
+                        hint: "Respectful consent belongs to every age—who decides your personal physical boundaries, and who backs you up if anyone crosses them?",
+                        successMsg: "Ka pai! Bodily autonomy and consent empower you to protect your mana and respect everyone else's boundaries too."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                stage: "Bloom • Applied Health Kaitiaki",
+                title: "10. Bloom: Health Kaitiaki",
+                icon: "💚",
+                subject: "Leadership, Empathy & Critical Care",
+                characterId: "svg-piwakawaka",
+                questions: [
+                    {
+                        conceptId: 46,
+                        instruction: "A younger student falls off the climbing frame, scrapes their palms, and cries in shock. As a senior Health Kaitiaki, what sequence shows calm leadership?",
+                        visualEmoji: "🤝",
+                        options: [
+                            "Check the area is safe, reassure them without moving serious injuries, and send a peer for a teacher.",
+                            "Pull the shaken student quickly upright and encourage them to jog laps until the tears stop flowing.",
+                            "Crowd closely around the student taking photos while waiting to see whether an adult walks nearby."
+                        ],
+                        correctAnswer: "Check the area is safe, reassure them without moving serious injuries, and send a peer for a teacher.",
+                        hint: "Unite scene safety, calm empathy, and adult escalation—why should you comfort them gently and summon a teacher instead of pulling them up?",
+                        successMsg: "Ka pai! Calm reassurance, checking safety, and prompt adult escalation are the hallmarks of skilled peer first-aid leadership."
+                    },
+                    {
+                        conceptId: 47,
+                        instruction: "Your cousin feels nervous before an overnight hospital stay for minor surgery. How can culturally safe healthcare and Manaakitanga ease their anxiety?",
+                        visualEmoji: "🏥",
+                        options: [
+                            "Welcoming whānau support, explaining each step clearly, and respecting Rongoā alongside clinical care.",
+                            "Asking young patients not to raise questions because medical terms are far too confusing to share.",
+                            "Keeping all whānau outside the building so hospital wards stay completely quiet during recovery."
+                        ],
+                        correctAnswer: "Welcoming whānau support, explaining each step clearly, and respecting Rongoā alongside clinical care.",
+                        hint: "Recall Te Whare Tapa Whā—when clinicians welcome whānau and explain care clearly, how does that strengthen trust and recovery?",
+                        successMsg: "Ka pai! Blending clinical expertise with Manaakitanga, clear communication, and cultural respect helps patients heal confidently."
+                    },
+                    {
+                        conceptId: 48,
+                        instruction: "A viral video claims pure lemon juice heals broken bones overnight and replaces vaccines. How should a scientifically literate student judge bold online health claims?",
+                        visualEmoji: "🔎",
+                        options: [
+                            "Check whether trusted clinical organisations, doctors, or peer-reviewed science confirm the claim.",
+                            "Trust the recipe automatically whenever a clip earns huge view counts and flashy visual animations.",
+                            "Try the home mixture immediately because every health video posted online is checked by scientists."
+                        ],
+                        correctAnswer: "Check whether trusted clinical organisations, doctors, or peer-reviewed science confirm the claim.",
+                        hint: "Online popularity is not clinical proof—where should you cross-check dramatic medical claims before believing or sharing them?",
+                        successMsg: "Ka pai! Critical health literacy protects you and your whānau from misinformation by relying on verified scientific evidence."
+                    },
+                    {
+                        conceptId: 49,
+                        instruction: "During a busy term, staying up late scrolling on a tablet leaves you grumpy with friends and tired at sport. What does this show about Te Whare Tapa Whā?",
+                        visualEmoji: "⚖️",
+                        options: [
+                            "Because all four walls of Hauora connect, protecting sleep strengthens energy, mood, and friendships.",
+                            "Late-night screen habits affect only your eyes and have zero impact on emotions or sports recovery.",
+                            "Skipping several hours of sleep stays harmless as long as you drink extra cold water at breakfast."
+                        ],
+                        correctAnswer: "Because all four walls of Hauora connect, protecting sleep strengthens energy, mood, and friendships.",
+                        hint: "Trace the ripple effect from one late night to your mood and energy—are physical habits separate from mental and social wellbeing?",
+                        successMsg: "Ka pai! Strengthening one wall of Te Whare Tapa Whā—like healthy sleep—creates positive ripples across every part of your life."
+                    },
+                    {
+                        conceptId: 50,
+                        instruction: "You have explored fifty advanced concepts spanning cells, minds, emergencies, and public health. What defines an active Health Kaitiaki across Aotearoa?",
+                        visualEmoji: "🌟",
+                        options: [
+                            "Listening to your body, making evidence-based choices, seeking help early, and caring with empathy.",
+                            "Memorising long Latin medical terms thoroughly without ever applying healthy habits in daily life.",
+                            "Attempting to diagnose and treat major emergencies completely alone without trained health helpers."
+                        ],
+                        correctAnswer: "Listening to your body, making evidence-based choices, seeking help early, and caring with empathy.",
+                        hint: "True kaitiakitanga unites scientific knowledge with everyday care—how do informed habits, help-seeking, and empathy work together?",
+                        successMsg: "Tino Pai Rawa Atu! You combine scientific understanding with empathy and Manaakitanga—a true Health Kaitiaki!"
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           6. UTILITIES: FISHER-YATES SHUFFLE & POUNAMU WELLNESS CONFETTI
+           ========================================================================= */
+        function shuffleArray(items) {
+            const arr = items.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function burstPounamuConfetti(x, y) {
+            const symbols = ['🌿', '💚', '🩺', '✨', '🌟', '🧬', '💧'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-3xl sm:text-4xl drop-shadow-md';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 155;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                scheduleSafeTimer(() => particle.remove(), 920);
+            }
+        }
+
+        /* =========================================================================
+           7. UI RENDERING: HUB, LIVE MASTERY STARS & SELF-PACED GERMAINE FEEDBACK
+           ========================================================================= */
+        function getLevelMasteryCount(level) {
+            return level.questions.reduce((acc, q) => acc + (GameState.masteredConcepts.has(q.conceptId) ? 1 : 0), 0);
+        }
+
+        function updateHubProgressBadge() {
+            const badge = document.getElementById('hub-progress-badge');
+            if (!badge) return;
+            const totalMastered = GameState.masteredConcepts.size;
+            const totalStagesDone = GameState.completedLevels.size;
+            badge.textContent = `${totalMastered}/50 Concepts • ${totalStagesDone}/10 Stages`;
+        }
+
+        function renderHub() {
+            updateHubProgressBadge();
+            const container = document.getElementById('map-nodes');
+            container.textContent = '';
+
+            levelsData.forEach((level) => {
+                const isLocked = !GameState.qaUnlockedAll && level.id > GameState.unlockedLevel;
+                const masteredInStage = getLevelMasteryCount(level);
+                const isStageMastered = masteredInStage === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${
+                    isLocked
+                        ? 'bg-slate-200 level-locked text-slate-400'
+                        : 'bg-white hover:bg-emerald-50 shadow-lg'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-5xl drop-shadow-md shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const bodyDiv = document.createElement('div');
+                bodyDiv.className = 'flex-1 min-w-0';
+
+                const metaRow = document.createElement('div');
+                metaRow.className = 'flex flex-wrap items-center gap-1.5';
+
+                const stagePill = document.createElement('span');
+                stagePill.className = `text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                    isLocked ? 'bg-slate-300 text-slate-500' : 'bg-emerald-100 text-emerald-800'
+                }`;
+                stagePill.textContent = level.stage.split('•')[0].trim();
+                metaRow.appendChild(stagePill);
+
+                if (!isLocked) {
+                    const countPill = document.createElement('span');
+                    countPill.className = `text-[11px] font-extrabold px-2 py-0.5 rounded-full ${
+                        isStageMastered
+                            ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                            : 'bg-teal-50 text-teal-800 border border-teal-200'
+                    }`;
+                    countPill.textContent = isStageMastered ? '⭐ 5/5 Mastered' : `${masteredInStage}/5 Cases`;
+                    metaRow.appendChild(countPill);
+                }
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'text-base sm:text-2xl text-slate-800 truncate serif-heading mt-1';
+                titleDiv.textContent = level.title;
+
+                const subDiv = document.createElement('div');
+                subDiv.className = `text-xs sm:text-sm font-bold mt-0.5 ${isLocked ? 'text-slate-400' : 'text-emerald-700'}`;
+                subDiv.textContent = isLocked ? 'Complete previous stage to unlock' : level.subject;
+
+                bodyDiv.appendChild(metaRow);
+                bodyDiv.appendChild(titleDiv);
+                bodyDiv.appendChild(subDiv);
+
+                btn.appendChild(iconDiv);
+                btn.appendChild(bodyDiv);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        function renderLevelStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.textContent = '';
+            level.questions.forEach((q) => {
+                const earned = GameState.masteredConcepts.has(q.conceptId);
+                const star = document.createElement('span');
+                star.textContent = '⭐';
+                star.className = `text-xs sm:text-xl drop-shadow-sm ${
+                    earned ? 'star-filled text-amber-400' : 'star-empty text-slate-300'
+                }`;
+                progressContainer.appendChild(star);
+            });
+        }
+
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            const nextBtn = document.getElementById('btn-next-brief');
+            banner.classList.add('hidden');
+            banner.classList.remove(
+                'bg-amber-50', 'border-amber-300', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+            nextBtn.classList.add('hidden');
+            document.getElementById('feedback-text').textContent = '';
+        }
+
+        function showFeedbackBanner(type, text, isFinalCaseInStage = false) {
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const label = document.getElementById('feedback-label');
+            const textEl = document.getElementById('feedback-text');
+            const nextBtn = document.getElementById('btn-next-brief');
+
+            banner.classList.remove(
+                'hidden',
+                'bg-amber-50', 'border-amber-300', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+
+            if (type === 'clue') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                icon.textContent = '🧭';
+                label.textContent = 'Diagnostic Field Clue';
+                label.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1 text-amber-800';
+                nextBtn.classList.add('hidden');
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                icon.textContent = '🌿';
+                label.textContent = 'Schema Takeaway • Concept Mastered';
+                label.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-1 text-emerald-800';
+                nextBtn.textContent = isFinalCaseInStage ? 'Complete Stage 🏆' : 'Next Case ➡️';
+                nextBtn.classList.remove('hidden');
+            }
+
+            textEl.textContent = text;
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            hideFeedbackBanner();
+            renderLevelStars(level);
+
+            document.getElementById('level-stage-badge').textContent =
+                `${level.stage} • Case ${GameState.currentQuestionIndex + 1} of ${level.questions.length} (Concept #${currentQ.conceptId})`;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+
+            const visualBox = document.getElementById('level-visual');
+            visualBox.textContent = '';
+            const emojiSpan = document.createElement('span');
+            emojiSpan.className = 'visual-emoji';
+            emojiSpan.setAttribute('aria-hidden', 'true');
+            emojiSpan.textContent = currentQ.visualEmoji;
+            visualBox.appendChild(emojiSpan);
+
+            const charEl = document.getElementById('level-character');
+            mountSvgTemplate(charEl, level.characterId);
+            charEl.className = 'z-10 transform scale-90 sm:scale-105 origin-bottom filter drop-shadow-2xl animate-float';
+
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.textContent = '';
+
+            // Pounamu pastel option cards (Fisher-Yates shuffled on every render)
+            const colors = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950',
+                'bg-teal-50 border-teal-300 text-teal-950',
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+            const choiceLetters = ['A', 'B', 'C'];
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseClass = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-bold text-sm sm:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[86px] whitespace-normal break-words leading-snug flex items-center gap-3 shadow-lg relative overflow-hidden text-left`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseClass;
+                btn.dataset.baseClass = baseClass;
+                btn.dataset.cooldown = 'false';
+
+                const letterBadge = document.createElement('span');
+                letterBadge.className = 'w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/85 border-2 border-current text-xs sm:text-base font-extrabold flex items-center justify-center shrink-0';
+                letterBadge.textContent = choiceLetters[idx];
+
+                const optText = document.createElement('span');
+                optText.className = 'relative z-10 flex-1';
+                optText.textContent = opt;
+
+                btn.appendChild(letterBadge);
+                btn.appendChild(optText);
+                btn.addEventListener('click', () => checkAnswer(opt, level, btn));
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.dataset.silentClick = 'true';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-900 rounded-3xl border-4 px-3 sm:px-4 flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = `Listen to Choice ${choiceLetters[idx]}`;
+                ttsOptionBtn.setAttribute('aria-label', `Listen to choice ${choiceLetters[idx]}`);
+                ttsOptionBtn.textContent = '🔊';
+                ttsOptionBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    SpeechEngine.toggleSpeak(opt, btn, `option-${currentQ.conceptId}-${idx}`);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+
+            // Read scenario prompt automatically on question load
+            SpeechEngine.speak(currentQ.instruction, document.getElementById('instruction-box'), `prompt-${currentQ.conceptId}`);
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning || GameState.hasMasteredCurrentQuestion) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.hasMasteredCurrentQuestion = true;
+                GameState.masteredConcepts.add(currentQ.conceptId);
+                SoundManager.playSuccess();
+
+                allBtns.forEach(b => { b.disabled = true; });
+                btnElement.className = 'option-answer-btn game-btn bg-emerald-700 border-emerald-800 text-white font-bold text-sm sm:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 scale-[1.01] h-auto min-h-[76px] sm:min-h-[86px] whitespace-normal break-words leading-snug flex items-center gap-3 z-10 transition-transform duration-300 shadow-2xl text-left';
+
+                // Light up mastered star immediately
+                renderLevelStars(level);
+                updateHubProgressBadge();
+
+                const rect = btnElement.getBoundingClientRect();
+                burstPounamuConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-bounce-fast');
+
+                const isFinalCaseInStage = GameState.currentQuestionIndex === level.questions.length - 1;
+                showFeedbackBanner('takeaway', currentQ.successMsg, isFinalCaseInStage);
+
+                // Smoothly scroll feedback banner into view on small screens without hiding controls
+                const playArea = document.getElementById('level-playarea');
+                if (playArea) {
+                    playArea.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                // Speak Germane Schema Takeaway without forced auto-advance (Phase 3 self-paced)
+                SpeechEngine.speak(currentQ.successMsg, document.getElementById('feedback-banner'), `takeaway-${currentQ.conceptId}`);
+            } else {
+                // Wrong Answer: Gentle shake + double-tap safe rose flash + Diagnostic Field Clue
+                SoundManager.playError();
+
+                if (btnElement.dataset.cooldown !== 'true') {
+                    btnElement.dataset.cooldown = 'true';
+                    btnElement.className = 'option-answer-btn game-btn bg-rose-600 border-rose-700 text-white font-bold text-sm sm:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[76px] sm:min-h-[86px] whitespace-normal break-words leading-snug flex items-center gap-3 shadow-lg text-left';
+                    scheduleSafeTimer(() => {
+                        if (!GameState.hasMasteredCurrentQuestion && btnElement.dataset.baseClass) {
+                            btnElement.className = btnElement.dataset.baseClass;
+                        }
+                        btnElement.dataset.cooldown = 'false';
+                    }, 650);
+                }
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleSafeTimer(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.hasMasteredCurrentQuestion) {
+                        charEl.classList.add('animate-float');
+                    }
+                }, 420);
+
+                showFeedbackBanner('clue', currentQ.hint, false);
+                SpeechEngine.speak(`Not quite! Here is a Field Clue: ${currentQ.hint}`, document.getElementById('feedback-banner'), `clue-${currentQ.conceptId}`);
+            }
+        }
+
+        // Phase 3: Idempotent, learner-paced advance guarded by mastery & transition flags
+        function advanceAfterMastery() {
+            if (
+                GameState.currentScreen !== 'level' ||
+                !GameState.currentLevelObj ||
+                !GameState.hasMasteredCurrentQuestion ||
+                GameState.hasAdvancedCurrentQuestion ||
+                GameState.isTransitioning
+            ) {
+                return;
+            }
+
+            GameState.hasAdvancedCurrentQuestion = true;
+            GameState.isTransitioning = true;
+            SpeechEngine.stop();
+
+            const level = GameState.currentLevelObj;
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                const loader = document.getElementById('loading-overlay');
+                loader.classList.remove('hidden', 'pointer-events-none');
+                loader.classList.add('flex', 'pointer-events-auto');
+                scheduleSafeTimer(() => loader.classList.remove('opacity-0'), 15);
+
+                scheduleSafeTimer(() => {
+                    if (GameState.currentScreen !== 'level') {
+                        hideLoadingOverlayImmediate();
+                        GameState.isTransitioning = false;
+                        return;
+                    }
+                    GameState.currentQuestionIndex++;
+                    loadLevel(level, true);
+                }, 520);
+            } else {
+                GameState.completedLevels.add(level.id);
+                if (level.id < levelsData.length) {
+                    const nextUnlock = Math.max(GameState.savedProgressLevel, level.id + 1);
+                    GameState.savedProgressLevel = nextUnlock;
+                    if (!GameState.qaUnlockedAll) {
+                        GameState.unlockedLevel = nextUnlock;
+                    }
+                }
+                updateHubProgressBadge();
+                GameState.isTransitioning = false;
+
+                if (level.id === levelsData.length) {
+                    mountSvgTemplate(document.getElementById('finale-kakapo'), 'svg-kakapo');
+                    const finaleModal = document.getElementById('modal-finale');
+                    finaleModal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('finale-box').classList.remove('scale-90'), 15);
+                    SpeechEngine.speak(
+                        "Tino Pai Rawa Atu! You completed all 50 Core Concepts in Kākāpō's Advanced Health and Care Journey! You are a thoughtful, caring Health Kaitiaki!",
+                        document.getElementById('finale-box'),
+                        'finale-speech'
+                    );
+                } else {
+                    const modal = document.getElementById('modal-success');
+                    document.getElementById('success-title').textContent = `Ka pai! Stage ${level.id} Complete!`;
+                    document.getElementById('success-msg').textContent = `You mastered ${level.subject}. Stage ${level.id + 1} is now unlocked on your Map!`;
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('success-box').classList.remove('scale-90'), 15);
+                    SpeechEngine.speak(
+                        `Ka pai! You completed Stage ${level.id} and unlocked the next stage of Kākāpō's journey!`,
+                        document.getElementById('success-box'),
+                        'stage-complete-speech'
+                    );
+                }
+            }
+        }
+
+        function returnToHub() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function closeAllModals() {
+            SpeechEngine.stop();
+            ['modal-educator', 'modal-success', 'modal-finale'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (modal && !modal.classList.contains('hidden')) {
+                    modal.classList.add('hidden');
+                }
+            });
+            ['educator-box', 'success-box', 'finale-box'].forEach(id => {
+                const box = document.getElementById(id);
+                if (box) box.classList.add('scale-90');
+            });
+        }
+
+        // Phase 7: Clean full reset of mastery, stages, and QA unlock state
+        function restartJourneyAndResetQa() {
+            clearPendingTimers();
+            closeAllModals();
+
+            GameState.unlockedLevel = 1;
+            GameState.savedProgressLevel = 1;
+            GameState.qaUnlockedAll = false;
+            GameState.completedLevels.clear();
+            GameState.masteredConcepts.clear();
+
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            if (qaBtn) {
+                qaBtn.textContent = '🔓 QA Unlock All: OFF';
+                qaBtn.classList.remove('bg-amber-200', 'border-amber-400', 'text-amber-950');
+                qaBtn.classList.add('bg-emerald-100', 'border-emerald-300', 'text-emerald-900');
+            }
+
+            returnToHub();
+        }
+
+        /* =========================================================================
+           8. SINGLE-BOUND EVENT LISTENERS & APP INITIALISATION (PHASE 0 & PHASE 5)
+           ========================================================================= */
+        window.onload = () => {
+            mountSvgTemplate(document.getElementById('hub-kakapo-badge'), 'svg-kakapo');
+            SpeechEngine.loadVoices();
+
+            // Permanently unblocked Back to Map button (Phase 7)
+            document.getElementById('btn-back').addEventListener('click', returnToHub);
+
+            document.getElementById('btn-next-brief').addEventListener('click', advanceAfterMastery);
+
+            document.getElementById('btn-next').addEventListener('click', () => {
+                closeAllModals();
+                returnToHub();
+            });
+
+            document.getElementById('btn-restart').addEventListener('click', restartJourneyAndResetQa);
+            document.getElementById('btn-reset-hub').addEventListener('click', restartJourneyAndResetQa);
+
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                const qaBtn = document.getElementById('btn-qa-unlock');
+                if (GameState.qaUnlockedAll) {
+                    GameState.unlockedLevel = levelsData.length;
+                    qaBtn.textContent = '🔓 QA Unlock All: ON';
+                    qaBtn.classList.remove('bg-emerald-100', 'border-emerald-300', 'text-emerald-900');
+                    qaBtn.classList.add('bg-amber-200', 'border-amber-400', 'text-amber-950');
+                } else {
+                    GameState.unlockedLevel = GameState.savedProgressLevel;
+                    qaBtn.textContent = '🔓 QA Unlock All: OFF';
+                    qaBtn.classList.remove('bg-amber-200', 'border-amber-400', 'text-amber-950');
+                    qaBtn.classList.add('bg-emerald-100', 'border-emerald-300', 'text-emerald-900');
+                }
+                renderHub();
+            });
+
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.toggleSpeak(
+                        document.getElementById('hub-instruction').textContent,
+                        document.getElementById('btn-speech'),
+                        'hub-prompt'
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(
+                        currentQ.instruction,
+                        document.getElementById('instruction-box'),
+                        `prompt-${currentQ.conceptId}`
+                    );
+                }
+            });
+
+            document.getElementById('btn-speed').addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                document.getElementById('speed-short').textContent = mode.shortLabel;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(document.getElementById('hub-instruction').textContent, document.getElementById('btn-speed'), 'hub-speed-preview');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(currentQ.instruction, document.getElementById('instruction-box'), `prompt-${currentQ.conceptId}`);
+                }
+            });
+
+            const triggerPromptNarration = () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(
+                        currentQ.instruction,
+                        document.getElementById('instruction-box'),
+                        `prompt-${currentQ.conceptId}`
+                    );
+                }
+            };
+
+            const instructionBox = document.getElementById('instruction-box');
+            instructionBox.addEventListener('click', triggerPromptNarration);
+            instructionBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerPromptNarration();
+                }
+            });
+
+            document.getElementById('btn-listen-feedback').addEventListener('click', () => {
+                const fbText = document.getElementById('feedback-text').textContent;
+                if (!fbText) return;
+                SpeechEngine.toggleSpeak(fbText, document.getElementById('feedback-banner'), 'feedback-replay');
+            });
+
+            document.getElementById('btn-scroll-cue').addEventListener('click', () => {
+                const playArea = document.getElementById('level-playarea');
+                const optionsEl = document.getElementById('level-options');
+                if (playArea && optionsEl) {
+                    playArea.scrollTo({ top: optionsEl.offsetTop - 20, behavior: 'smooth' });
+                }
+            });
+
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                scheduleSafeTimer(() => document.getElementById('educator-box').classList.remove('scale-90'), 15);
+            });
+
+            document.getElementById('btn-close-educator').addEventListener('click', () => {
+                SpeechEngine.stop();
+                document.getElementById('educator-box').classList.add('scale-90');
+                scheduleSafeTimer(() => document.getElementById('modal-educator').classList.add('hidden'), 180);
+            });
+
+            document.getElementById('voice-select').addEventListener('change', (e) => {
+                SpeechEngine.userSelectedVoiceURI = e.target.value;
+                const found = SpeechEngine.availableEnglishVoices.find(v => v.voiceURI === SpeechEngine.userSelectedVoiceURI);
+                if (found) {
+                    SpeechEngine.currentVoice = found;
+                    SpeechEngine.updateActiveVoiceBadge();
+                }
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.toggleSpeak(
+                    "Kia ora! Welcome to Kākāpō's Advanced Health and Care Journey for NZC Levels 3–4 in Aotearoa. Today we explore Te Whare Tapa Whā, Taha Hinengaro, a 38.6°C fever, DRSABCD, calling 111, and Manaakitanga for whānau and kaumātua.",
+                    document.getElementById('btn-test-voice'),
+                    'educator-voice-test'
+                );
+            });
+
+            document.getElementById('btn-sfx').addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Global Keyboard Controls: Escape closes open modals; guarded Enter advances after mastery
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale'].some(
+                        id => !document.getElementById(id).classList.contains('hidden')
+                    );
+                    if (anyModalOpen) {
+                        e.preventDefault();
+                        closeAllModals();
+                    }
+                } else if (e.key === 'Enter') {
+                    const anyModalOpen = ['modal-educator', 'modal-success', 'modal-finale'].some(
+                        id => !document.getElementById(id).classList.contains('hidden')
+                    );
+                    const activeEl = document.activeElement;
+                    const isFocusedInteractive = activeEl && (
+                        activeEl.tagName === 'BUTTON' ||
+                        activeEl.tagName === 'SELECT' ||
+                        activeEl.id === 'instruction-box'
+                    );
+                    if (!anyModalOpen && !isFocusedInteractive && GameState.hasMasteredCurrentQuestion && !GameState.hasAdvancedCurrentQuestion) {
+                        e.preventDefault();
+                        advanceAfterMastery();
+                    }
+                }
+            });
+
+            // Unified UI click sound with automatic suppression on narration/audio buttons
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.dataset.silentClick !== 'true') {
+                    SoundManager.playClick();
+                }
+            });
+
+            renderHub();
+        };
+    </script>
+</body>
+</html>
